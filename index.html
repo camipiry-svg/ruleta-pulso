@@ -46,7 +46,6 @@
       height: 340px;
       max-width: 90vw;
       max-height: 90vw;
-      margin-bottom: 24px;
     }
 
     .pointer {
@@ -71,39 +70,46 @@
       border: 6px solid #FFFFFF;
     }
 
-    .spin-btn {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+    /* Botón circular central */
+    .center-spin-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
       background: #2B211E;
       color: #FBF5EE;
-      border: none;
-      padding: 14px 38px;
-      border-radius: 999px;
+      border: 4px solid #FBF5EE;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 8px 20px rgba(43, 33, 30, 0.16);
+      z-index: 12;
+      box-shadow: 0 6px 18px rgba(43, 33, 30, 0.25);
+      transition: transform 0.15s ease, background 0.2s ease;
     }
 
-    .spin-btn:hover {
+    .center-spin-btn:hover {
       background: #463530;
-      transform: translateY(-2px);
+      transform: translate(-50%, -50%) scale(1.06);
     }
 
-    .spin-btn:active {
-      transform: translateY(0);
+    .center-spin-btn:active {
+      transform: translate(-50%, -50%) scale(0.96);
     }
 
-    .spin-btn:disabled {
-      opacity: 0.55;
+    .center-spin-btn:disabled {
+      opacity: 0.7;
       cursor: not-allowed;
-      transform: none;
+      transform: translate(-50%, -50%);
     }
 
     .result-card {
-      margin-top: 26px;
+      margin-top: 28px;
       max-width: 440px;
       width: 100%;
       background: #FFFFFF;
@@ -170,9 +176,8 @@
   <div class="wheel-wrapper">
     <div class="pointer"></div>
     <canvas id="wheel" width="600" height="600"></canvas>
+    <button class="center-spin-btn" id="spinBtn">Girar</button>
   </div>
-
-  <button class="spin-btn" id="spinBtn">Girar ruleta</button>
 
   <div class="result-card" id="resultCard">
     <div class="result-label">Tu disparador de hoy</div>
@@ -252,25 +257,10 @@
         ctx.rotate(angle + arc / 2);
         ctx.textAlign = "right";
         ctx.fillStyle = "#2B211E";
-        ctx.font = "500 20px 'DM Sans', sans-serif";
-        ctx.fillText(wrapText(DISPARADORES[i], 20), radius - 26, 7);
+        ctx.font = "500 19px 'DM Sans', sans-serif";
+        ctx.fillText(wrapText(DISPARADORES[i], 18), radius - 22, 7);
         ctx.restore();
       }
-
-      // Centro editorial
-      ctx.beginPath();
-      ctx.arc(cx, cy, 42, 0, 2 * Math.PI);
-      ctx.fillStyle = "#FBF5EE";
-      ctx.fill();
-      ctx.strokeStyle = "#2B211E";
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      ctx.fillStyle = "#2B211E";
-      ctx.font = "600 13px 'Cormorant Garamond', serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("PULSO", cx, cy);
     }
 
     function spin() {
