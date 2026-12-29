@@ -46,7 +46,7 @@
 
     .progress {
       display: flex;
-      gap: 5px;
+      gap: 4px;
       margin-bottom: 22px;
     }
 
@@ -300,7 +300,7 @@
     .connector {
       font-size: 13.5px;
       color: var(--muted);
-      margin: 14px 0 6px;
+      margin: 12px 0 6px;
     }
 
     .prompt-box {
@@ -356,6 +356,7 @@
       <div class="dot" id="dot-5"></div>
       <div class="dot" id="dot-6"></div>
       <div class="dot" id="dot-7"></div>
+      <div class="dot" id="dot-8"></div>
     </div>
 
     <!-- PASO 1: SOLO RESPIRAR -->
@@ -439,7 +440,7 @@
       <p>No hace falta resolverlo hoy: dale permiso de estar un segundo ahí, sin discutirle ni obedecerle.</p>
 
       <div class="btn-row">
-        <button class="btn btn-mint" onclick="goTo(6)">Siento algún shift, por más sutil que sea →</button>
+        <button class="btn btn-mint" onclick="goTo(6)">Siento algún cambio, por más sutil que sea →</button>
         <button class="btn btn-soft" onclick="showNoShift()">No siento ningún cambio</button>
       </div>
 
@@ -465,7 +466,7 @@
       <button class="btn btn-soft" style="margin-top: 10px;" onclick="goTo(1)">Reiniciar ejercicio</button>
     </div>
 
-    <!-- PASO 6: DARLE AIRE AL SHIFT / VOZ SABIA -->
+    <!-- PASO 6: DARLE AIRE AL CAMBIO / VOZ SABIA -->
     <div class="screen" id="screen-6">
       <div class="eyebrow">Paso 6</div>
       <h2>Quedate un segundo en ese alivio.</h2>
@@ -482,20 +483,33 @@
       </div>
     </div>
 
-    <!-- PASO 7: ESPEJO Y PROMPT -->
+    <!-- PASO 7: ESPEJO SOMÁTICO -->
     <div class="screen" id="screen-7">
       <div class="eyebrow">Paso 7</div>
-      <h2 id="alchemy-title">Ahora sí, mirá hacia afuera.</h2>
-      <p id="alchemy-intro"></p>
-      <div class="callout lavender" id="alchemy-mirror"></div>
+      <h2 id="mirror-title">Ahora sí, mirá hacia afuera.</h2>
+      <p id="mirror-intro"></p>
+      <div class="callout lavender" id="mirror-question"></div>
+      <p id="mirror-note" style="font-size:13.5px; color:#66615d;"></p>
 
-      <p class="connector" id="alchemy-connector"></p>
+      <button class="btn btn-primary" onclick="goTo(8)">Ya me vino una escena →</button>
+
+      <div class="footer-nav">
+        <button class="link-btn" onclick="goTo(6)">← Volver</button>
+      </div>
+    </div>
+
+    <!-- PASO 8: PROMPT Y CIERRE -->
+    <div class="screen" id="screen-8">
+      <div class="eyebrow">Paso 8</div>
+      <h2 id="prompt-title">Andate con esto desde este estado.</h2>
+      <p id="prompt-intro"></p>
+
       <div class="prompt-box" id="alchemy-prompt"></div>
       <button class="btn btn-primary" onclick="copyText('alchemy-prompt', 'toast-alchemy')">Copiar prompt para mi bot</button>
       <div class="copied-toast" id="toast-alchemy"></div>
 
       <div class="footer-nav">
-        <button class="link-btn" onclick="goTo(6)">← Volver</button>
+        <button class="link-btn" onclick="goTo(7)">← Volver</button>
         <button class="link-btn" onclick="goTo(1)">Reiniciar</button>
       </div>
     </div>
@@ -508,10 +522,12 @@
         noShiftTitle: "Dejá el casillero vacío hoy.",
         noShiftWhat: "<strong>Qué es:</strong> No te falta contenido, te está apretando la exigencia de “hacer la tarea”. Publicar para tachar una casilla sale tibio y repelente.",
         noShiftAction: "<strong>Qué hacer ahora:</strong> Hoy tu trabajo es tolerar la incomodidad de no publicar. Cerrá Instagram y anotá 1 cosa real de tu negocio que SÍ cerraste esta semana.",
-        alchemyTitle: "Ahora sí, mirá hacia afuera.",
-        alchemyIntro: "Desde esta voz más calma, pensá en esa mujer que llega a tus espacios sintiendo algo parecido hoy:",
-        mirror: "En qué momento de su día ella se siente así de en deuda o exigida por cumplir un estándar que ni siquiera eligió?",
-        connector: "No tenés que contestar acá. Pensala un momento en tu cabeza, copiá este prompt, pegalo en tu bot y contale en crudo la escena que te vino:",
+        mirrorTitle: "Ahora sí, mirá hacia afuera.",
+        mirrorIntro: "Con ese registro todavía presente en tu cuerpo, imaginate un espejo enfrente tuyo. Del otro lado está esa mujer que llega a tus espacios sintiendo en su propio cuerpo algo muy parecido a lo que acabás de sentir vos:",
+        mirrorQuestion: "En qué momento de su día ella se siente así de en deuda o exigida por cumplir un estándar que ni siquiera eligió?",
+        mirrorNote: "No hace falta que lo escribas acá. Solo mirala un segundo ahí enfrente y dejá que aparezca la escena.",
+        promptTitle: "Andate con esto desde este estado.",
+        promptIntro: "Si ya te vino una escena, llevate este prompt a tu bot y contásela en crudo. Recordá que esa presión solo estaba ahí para acercarte un poco más a la gente a la que viniste a contribuir.",
         prompt: "Hoy hice una pausa con una presión que me aparecía y sentí cómo bajó un cambio. Ahora quiero usar esa claridad para hablarle de verdad a esa mujer que llega a mis espacios sintiendo algo parecido (pero sin hablar de mí, ni de redes, ni desde la urgencia). Te cuento en crudo la escena suya que me vino a la cabeza para que me la bajes a una pieza simple y filosa:"
       },
       2: {
@@ -519,10 +535,12 @@
         noShiftTitle: "No publiques para calmar el miedo.",
         noShiftWhat: "<strong>Qué es:</strong> Es una alarma de supervivencia viejísima leyendo el algoritmo como peligro real. Si publicás desde ahí, el texto traspira persecución (<em>chasing</em>).",
         noShiftAction: "<strong>Qué hacer ahora:</strong> Una marca sólida no se borra por 4 días de silencio. Si necesitás sentir movimiento real hoy, mandale 1 mensaje simple y humano a alguien que ya te conoce o te preguntó antes (fuera del feed).",
-        alchemyTitle: "Ahora sí, mirá hacia afuera.",
-        alchemyIntro: "Desde esta voz más calma, pensá en esa mujer que llega a tus espacios sintiendo algo parecido hoy:",
-        mirror: "Qué hace ella cuando le da miedo quedarse atrás o sentir que no llega en el área que vos acompañás?",
-        connector: "No tenés que contestar acá. Pensala un momento en tu cabeza, copiá este prompt, pegalo en tu bot y contale en crudo la escena que te vino:",
+        mirrorTitle: "Ahora sí, mirá hacia afuera.",
+        mirrorIntro: "Con ese registro todavía presente en tu cuerpo, imaginate un espejo enfrente tuyo. Del otro lado está esa mujer que llega a tus espacios sintiendo en su propio cuerpo algo muy parecido a lo que acabás de sentir vos:",
+        mirrorQuestion: "Qué hace ella cuando le da miedo quedarse atrás o sentir que no llega en el área que vos acompañás?",
+        mirrorNote: "No hace falta que lo escribas acá. Solo mirala un segundo ahí enfrente y dejá que aparezca la escena.",
+        promptTitle: "Andate con esto desde este estado.",
+        promptIntro: "Si ya te vino una escena, llevate este prompt a tu bot y contásela en crudo. Recordá que esa presión solo estaba ahí para acercarte un poco más a la gente a la que viniste a contribuir.",
         prompt: "Hoy hice una pausa con una presión que me aparecía y sentí cómo bajó un cambio. Ahora quiero usar esa claridad para hablarle de verdad a esa mujer que llega a mis espacios sintiendo algo parecido (pero sin hablar de mí, ni de redes, ni desde la urgencia). Te cuento en crudo la escena suya que me vino a la cabeza para que me la bajes a una pieza simple y filosa:"
       },
       3: {
@@ -530,10 +548,12 @@
         noShiftTitle: "Volvé a poner el espejo adentro.",
         noShiftWhat: "<strong>Qué es:</strong> Tu cuerpo está buscando confirmación afuera porque hoy estás desconectada de tu propio eje. Pedirle ese espejo al algoritmo es carísimo y nunca alcanza.",
         noShiftAction: "<strong>Qué hacer ahora:</strong> Cerrá Instagram 2 horas. Anotá en un papel 3 cosas que hoy sí te salen bien o te dan orgullo de tu práctica (sin mostrarlas a nadie). Recién cuando el espejo esté adentro, volvé.",
-        alchemyTitle: "Ahora sí, mirá hacia afuera.",
-        alchemyIntro: "Desde esta voz más calma, pensá en esa mujer que llega a tus espacios sintiendo algo parecido hoy:",
-        mirror: "Dónde hoy ella busca confirmación afuera porque le cuesta confiar en su propio criterio?",
-        connector: "No tenés que contestar acá. Pensala un momento en tu cabeza, copiá este prompt, pegalo en tu bot y contale en crudo la escena que te vino:",
+        mirrorTitle: "Ahora sí, mirá hacia afuera.",
+        mirrorIntro: "Con ese registro todavía presente en tu cuerpo, imaginate un espejo enfrente tuyo. Del otro lado está esa mujer que llega a tus espacios sintiendo en su propio cuerpo algo muy parecido a lo que acabás de sentir vos:",
+        mirrorQuestion: "Dónde hoy ella busca confirmación afuera porque le cuesta confiar en su propio criterio?",
+        mirrorNote: "No hace falta que lo escribas acá. Solo mirala un segundo ahí enfrente y dejá que aparezca la escena.",
+        promptTitle: "Andate con esto desde este estado.",
+        promptIntro: "Si ya te vino una escena, llevate este prompt a tu bot y contásela en crudo. Recordá que esa presión solo estaba ahí para acercarte un poco más a la gente a la que viniste a contribuir.",
         prompt: "Hoy hice una pausa con una presión que me aparecía y sentí cómo bajó un cambio. Ahora quiero usar esa claridad para hablarle de verdad a esa mujer que llega a mis espacios sintiendo algo parecido (pero sin hablar de mí, ni de redes, ni desde la urgencia). Te cuento en crudo la escena suya que me vino a la cabeza para que me la bajes a una pieza simple y filosa:"
       },
       4: {
@@ -541,10 +561,12 @@
         noShiftTitle: "Acá no hay alarma: hay fricción técnica.",
         noShiftWhat: "<strong>Qué es:</strong> No estás en modo ansiedad ni <em>chasing</em>. Te está pesando la herramienta (Canva, edición, perfección visual).",
         noShiftAction: "<strong>Qué hacer ahora:</strong> Bajá el estándar visual al mínimo hoy: una placa de texto plano o una foto cualquiera de tu galería con un texto encima.",
-        alchemyTitle: "Zero diseño hoy.",
-        alchemyIntro: "No necesitás abrir Canva ni editar nada. Elegí 1 sola foto de tu galería (tu escritorio, un café, algo de tu día) y convertí una de tus ideas en un <strong>Reel de 7 segundos con texto encima</strong> o 2 historias simples.",
-        mirror: "Copiá el prompt de abajo, pegalo en tu bot y tirale tu idea en crudo tal cual está:",
-        connector: "Solo tocá copiar y mandale tu audio o texto desordenado:",
+        mirrorTitle: "Zero diseño hoy.",
+        mirrorIntro: "No necesitás abrir Canva ni editar nada. Elegí 1 sola foto de tu galería (tu escritorio, un café, algo de tu día) y convertí una de tus ideas en un <strong>Reel de 7 segundos con texto encima</strong> o 2 historias simples.",
+        mirrorQuestion: "Tu mensaje ya está listo. Hoy solo sacale la fricción de encima.",
+        mirrorNote: "",
+        promptTitle: "Copiá el prompt y tirale tu idea.",
+        promptIntro: "Solo tocá copiar, pegalo en tu bot y mandale tu audio o texto desordenado:",
         prompt: "Tengo una idea / crudo guardado y cero ganas de diseñar en Canva o editar. Te lo pego abajo tal cual está: recortámelo para subirlo hoy mismo en formato texto plano (para un Reel de 7 segundos sobre una foto de mi galería o 2 historias simples), sin perder mi voz ni agregar relleno.",
         isExec: true
       }
@@ -552,9 +574,9 @@
 
     let currentOption = 1;
     let timer1 = null;
-    let state1 = "idle"; // idle | running | done
+    let state1 = "idle";
     let timer3 = null;
-    let state3 = "idle"; // idle | running | done
+    let state3 = "idle";
 
     function goTo(step) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -572,10 +594,16 @@
 
       if (step === 7) {
         const d = data[currentOption];
-        document.getElementById('alchemy-title').innerHTML = d.alchemyTitle;
-        document.getElementById('alchemy-intro').innerHTML = d.alchemyIntro;
-        document.getElementById('alchemy-mirror').innerHTML = d.mirror;
-        document.getElementById('alchemy-connector').innerHTML = d.connector;
+        document.getElementById('mirror-title').innerHTML = d.mirrorTitle;
+        document.getElementById('mirror-intro').innerHTML = d.mirrorIntro;
+        document.getElementById('mirror-question').innerHTML = d.mirrorQuestion;
+        document.getElementById('mirror-note').innerHTML = d.mirrorNote;
+      }
+
+      if (step === 8) {
+        const d = data[currentOption];
+        document.getElementById('prompt-title').innerHTML = d.promptTitle;
+        document.getElementById('prompt-intro').innerHTML = d.promptIntro;
         document.getElementById('alchemy-prompt').textContent = d.prompt;
         document.getElementById('toast-alchemy').textContent = "";
       }
@@ -586,7 +614,6 @@
       if (timer3) clearTimeout(timer3);
     }
 
-    // Círculo Paso 1
     function resetCircle1() {
       state1 = "idle";
       const ring = document.getElementById('breath-ring-1');
@@ -634,7 +661,6 @@
       runCycle();
     }
 
-    // Círculo Paso 3
     function resetCircle3() {
       state3 = "idle";
       const ring = document.getElementById('breath-ring-3');
