@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulso · Apagador de Presión</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --ink: #1b1918;
+      --muted: #66615d;
+      --border: #ebe4dc;
+      --mint: #c9f2e3;
+      --mint-dark: #164e3e;
+      --lavender: #e4d9ff;
+      --peach: #ffdcc8;
+      --pink: #ffd6e7;
+      --yellow: #fff1b8;
+      --accent: #1b1918;
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      line-height: 1.5;
+    }
+
+    .widget {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 28px 26px 24px;
+      box-shadow: 0 12px 35px rgba(27, 25, 24, 0.06);
+      position: relative;
+    }
+
+    .progress {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 22px;
+    }
+
+    .dot {
+      height: 5px;
+      flex: 1;
+      border-radius: 99px;
+      background: #efe9e2;
+      transition: background 0.35s ease;
+    }
+
+    .dot.active {
+      background: var(--ink);
+    }
+
+    .screen {
+      display: none;
+      animation: fadeUp 0.35s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 21px;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      font-size: 14.5px;
+      color: #3d3936;
+      margin-bottom: 14px;
+    }
+
+    /* Círculo de respiración */
+    .breath-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 22px 0 20px;
+      min-height: 185px;
+    }
+
+    .breath-ring {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--pink), var(--lavender));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: center;
+      padding: 12px;
+      transition: transform 4s ease-in-out, box-shadow 4s ease-in-out;
+      box-shadow: 0 0 0 0 rgba(228, 217, 255, 0.7);
+    }
+
+    .breath-ring.inhale {
+      transform: scale(1.32);
+      transition: transform 4s cubic-bezier(0.37, 0, 0.63, 1);
+      box-shadow: 0 0 0 18px rgba(201, 242, 227, 0.45);
+    }
+
+    .breath-ring.exhale {
+      transform: scale(0.95);
+      transition: transform 6s cubic-bezier(0.37, 0, 0.63, 1);
+      box-shadow: 0 0 0 0 rgba(228, 217, 255, 0.0);
+    }
+
+    .breath-count {
+      margin-top: 22px;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Botones */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.985); }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { opacity: 0.92; }
+
+    .btn-soft {
+      background: #f5f0ea;
+      color: var(--ink);
+      margin-top: 8px;
+    }
+
+    .btn-soft:hover { background: #ece4db; }
+
+    .btn-mint {
+      background: var(--mint);
+      color: var(--mint-dark);
+    }
+
+    .btn-mint:hover { opacity: 0.9; }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Opciones Pantalla 2 */
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      background: #fcfaf7;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.12s ease;
+    }
+
+    .opt-btn:hover {
+      background: #f7f1ea;
+      border-color: #d4c8bc;
+    }
+
+    .opt-btn:nth-child(1):hover { background: var(--pink); border-color: #f3b5ce; }
+    .opt-btn:nth-child(2):hover { background: var(--lavender); border-color: #c8b3ff; }
+    .opt-btn:nth-child(3):hover { background: var(--peach); border-color: #f5be9f; }
+    .opt-btn:nth-child(4):hover { background: var(--mint); border-color: #9de2c8; }
+
+    /* Caja de relato */
+    .quote-box {
+      background: #faf5ef;
+      border: 1px dashed #d8cdc0;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin: 14px 0 18px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .callout {
+      border-radius: 16px;
+      padding: 16px;
+      margin: 14px 0 16px;
+      font-size: 14px;
+    }
+
+    .callout.yellow { background: var(--yellow); }
+    .callout.mint { background: var(--mint); color: var(--mint-dark); }
+    .callout.pink { background: var(--pink); }
+    .callout.lavender { background: var(--lavender); }
+
+    .prompt-box {
+      background: #1b1918;
+      color: #f6f2ed;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 12px 0 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .copied-toast {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--mint-dark);
+      text-align: center;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .link-btn:hover { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="widget">
+    <div class="progress">
+      <div class="dot active" id="dot-1"></div>
+      <div class="dot" id="dot-2"></div>
+      <div class="dot" id="dot-3"></div>
+      <div class="dot" id="dot-4"></div>
+    </div>
+
+    <!-- PANTALLA 1 -->
+    <div class="screen active" id="screen-1">
+      <div class="eyebrow">Paso 1 · Volumen con borde</div>
+      <h2>Antes de hacer nada, dale lugar.</h2>
+      <p>Apoyá bien los dos pies en el piso y soltá el aire con una exhalación larga. No busques calmar la presión ni sacártela de encima: solo ubicá en qué punto exacto de tu cuerpo está (¿garganta? ¿pecho? ¿mandíbula? ¿manos?).</p>
+      <p>Imaginá que con cada inhalación hacés un poco más de espacio en esa parte para que la presión lo habite.</p>
+
+      <div class="breath-wrap">
+        <div class="breath-ring" id="breath-ring">Listo para respirar</div>
+        <div class="breath-count" id="breath-count">3 ciclos cortos (inhalá 4s · exhalá 6s)</div>
+      </div>
+
+      <button class="btn btn-primary" onclick="goTo(2)">Ya lo ubiqué →</button>
+    </div>
+
+    <!-- PANTALLA 2 -->
+    <div class="screen" id="screen-2">
+      <div class="eyebrow">Paso 2 · La voz del relato</div>
+      <h2>Si ese punto de tu cuerpo tuviera voz, ¿qué diría hoy?</h2>
+      <p>Elegí la frase que más se parezca a lo que está corriendo en segundo plano:</p>
+
+      <div class="options">
+        <button class="opt-btn" onclick="selectOption(1)">“Siento que no cumplí, estoy en falta o no hice la tarea”</button>
+        <button class="opt-btn" onclick="selectOption(2)">“Si no aparezco, se van a olvidar de mí o voy a perder oportunidades”</button>
+        <button class="opt-btn" onclick="selectOption(3)">“Necesito que me vean, que alguien valide mis ideas o creaciones”</button>
+        <button class="opt-btn" onclick="selectOption(4)">“Me siento abrumada: tengo ideas pero no tengo ganas de diseñar en Canva o editar”</button>
+      </div>
+
+      <div class="footer-nav">
+        <button class="link-btn" onclick="goTo(1)">← Volver</button>
+      </div>
+    </div>
+
+    <!-- PANTALLA 3 -->
+    <div class="screen" id="screen-3">
+      <div class="eyebrow">Paso 3 · Pausa de Focusing</div>
+      <p style="margin-bottom: 4px;">Una de tus partes hoy está usando este relato para protegerte:</p>
+      <div class="quote-box" id="selected-quote"></div>
+
+      <p>Dejá que esa frase descanse ahí un segundo sin discutirle ni obedecerle.</p>
+      <p><strong>¿Qué pasa en ese punto de tu cuerpo cuando dejás de querer aliviarlo?</strong> (Puede ser un suspiro, que bajen los hombros, que afloje un poquito la mandíbula, o simplemente notar que sigue muy apretado).</p>
+
+      <div class="btn-row">
+        <button class="btn btn-mint" onclick="goTo(4)">Algo se movió / bajó un cambio →</button>
+        <button class="btn btn-soft" onclick="showNoShift()">No siento ningún cambio</button>
+      </div>
+
+      <div class="footer-nav">
+        <button class="link-btn" onclick="goTo(2)">← Elegir otra frase</button>
+      </div>
+    </div>
+
+    <!-- PANTALLA 3B: SIN CAMBIO (CUIDADO) -->
+    <div class="screen" id="screen-noshift">
+      <div class="eyebrow">Salida de cuidado · Permiso real</div>
+      <h2 id="noshift-title">Hoy no publiques desde acá.</h2>
+      <div class="callout pink" id="noshift-what"></div>
+      <div class="callout mint" id="noshift-action"></div>
+
+      <div id="noshift-prompt-wrap" style="display:none;">
+        <div class="prompt-box" id="noshift-prompt"></div>
+        <button class="btn btn-primary" onclick="copyText('noshift-prompt', 'toast-noshift')">Copiar prompt de recorte rápido</button>
+        <div class="copied-toast" id="toast-noshift"></div>
+      </div>
+
+      <button class="btn btn-soft" style="margin-top: 10px;" onclick="goTo(1)">Reiniciar ejercicio</button>
+    </div>
+
+    <!-- PANTALLA 4: ALQUIMIA -->
+    <div class="screen" id="screen-4">
+      <div class="eyebrow">Paso 4 · Alquimia desde la voz sabia</div>
+      <h2 id="alchemy-title">Usá esa exactitud como antena.</h2>
+      <p id="alchemy-intro"></p>
+      <div class="callout lavender" id="alchemy-mirror"></div>
+
+      <div class="prompt-box" id="alchemy-prompt"></div>
+      <button class="btn btn-primary" onclick="copyText('alchemy-prompt', 'toast-alchemy')">Copiar prompt para mi bot</button>
+      <div class="copied-toast" id="toast-alchemy"></div>
+
+      <div class="footer-nav">
+        <button class="link-btn" onclick="goTo(3)">← Volver al paso anterior</button>
+        <button class="link-btn" onclick="goTo(1)">Reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = {
+      1: {
+        quote: "“Siento que no cumplí, estoy en falta o no hice la tarea”",
+        noShiftTitle: "Dejá el casillero vacío hoy.",
+        noShiftWhat: "<strong>Qué es:</strong> No te falta contenido, te está apretando la exigencia de “hacer la tarea”. Publicar para tachar una casilla sale tibio y repelente.",
+        noShiftAction: "<strong>Qué hacer ahora:</strong> Hoy tu trabajo es tolerar la incomodidad de no publicar. Cerrá Instagram y anotá 1 cosa real de tu negocio que SÍ cerraste esta semana.",
+        alchemyTitle: "Volvé a mirar esa presión, pero como antena.",
+        alchemyIntro: "Desde este lugar un poquito más amplio, pensá en esa mujer que llega a tus espacios sintiendo algo parecido hoy:",
+        mirror: "¿En qué momento de su día ella se siente así de en deuda o exigida por cumplir un estándar que ni siquiera eligió?",
+        prompt: "Hoy hice una pausa con una presión que me aparecía y sentí cómo bajó un cambio. Ahora quiero usar esa claridad para hablarle de verdad a esa mujer que llega a mis espacios sintiendo algo parecido (pero sin hablar de mí, ni de redes, ni desde la urgencia). Te cuento en crudo la escena suya que me vino a la cabeza para que me la bajes a una pieza simple y filosa:"
+      },
+      2: {
+        quote: "“Si no aparezco, se van a olvidar de mí o voy a perder oportunidades”",
+        noShiftTitle: "No publiques para calmar el miedo.",
+        noShiftWhat: "<strong>Qué es:</strong> Es una alarma de supervivencia viejísima leyendo el algoritmo como peligro real. Si publicás desde ahí, el texto traspira persecución (<em>chasing</em>).",
+        noShiftAction: "<strong>Qué hacer ahora:</strong> Una marca sólida no se borra por 4 días de silencio. Si necesitás sentir movimiento real hoy, mandale 1 mensaje simple y humano a alguien que ya te conoce o te preguntó antes (fuera del feed).",
+        alchemyTitle: "Volvé a mirar esa presión, pero como antena.",
+        alchemyIntro: "Desde este lugar un poquito más amplio, pensá en esa mujer que llega a tus espacios sintiendo algo parecido hoy:",
+        mirror: "¿Qué hace ella cuando le da miedo quedarse atrás o sentir que no llega en el área que vos acompañás?",
+        prompt: "Hoy hice una pausa con una presión que me aparecía y sentí cómo bajó un cambio. Ahora quiero usar esa claridad para hablarle de verdad a esa mujer que llega a mis espacios sintiendo algo parecido (pero sin hablar de mí, ni de redes, ni desde la urgencia). Te cuento en crudo la escena suya que me vino a la cabeza para que me la bajes a una pieza simple y filosa:"
+      },
+      3: {
+        quote: "“Necesito que me vean, que alguien valide mis ideas o creaciones”",
+        noShiftTitle: "Volvé a poner el espejo adentro.",
+        noShiftWhat: "<strong>Qué es:</strong> Tu cuerpo está buscando confirmación afuera porque hoy estás desconectada de tu propio eje. Pedirle ese espejo al algoritmo es carísimo y nunca alcanza.",
+        noShiftAction: "<strong>Qué hacer ahora:</strong> Cerrá Instagram 2 horas. Anotá en un papel 3 cosas que hoy sí te salen bien o te dan orgullo de tu práctica (sin mostrarlas a nadie). Recién cuando el espejo esté adentro, volvé.",
+        alchemyTitle: "Volvé a mirar esa presión, pero como antena.",
+        alchemyIntro: "Desde este lugar un poquito más amplio, pensá en esa mujer que llega a tus espacios sintiendo algo parecido hoy:",
+        mirror: "¿Dónde hoy ella busca confirmación afuera porque le cuesta confiar en su propio criterio?",
+        prompt: "Hoy hice una pausa con una presión que me aparecía y sentí cómo bajó un cambio. Ahora quiero usar esa claridad para hablarle de verdad a esa mujer que llega a mis espacios sintiendo algo parecido (pero sin hablar de mí, ni de redes, ni desde la urgencia). Te cuento en crudo la escena suya que me vino a la cabeza para que me la bajes a una pieza simple y filosa:"
+      },
+      4: {
+        quote: "“Me siento abrumada: tengo ideas pero no tengo ganas de diseñar en Canva o editar”",
+        noShiftTitle: "Acá no hay alarma: hay fricción técnica.",
+        noShiftWhat: "<strong>Qué es:</strong> No estás en modo ansiedad ni <em>chasing</em>. Te está pesando la herramienta (Canva, edición, perfección visual).",
+        noShiftAction: "<strong>Qué hacer ahora:</strong> Bajá el estándar visual al mínimo hoy: una placa de texto plano o una foto cualquiera de tu galería con un texto encima.",
+        alchemyTitle: "Zero diseño hoy.",
+        alchemyIntro: "No necesitás abrir Canva ni editar nada. Elegí 1 sola foto de tu galería (tu escritorio, un café, algo de tu día) y convertí una de tus ideas en un <strong>Reel de 7 segundos con texto encima</strong> o 2 historias simples.",
+        mirror: "Copiá este prompt, pegalo en tu bot y tirale tu idea en crudo tal cual está:",
+        prompt: "Tengo una idea / crudo guardado y cero ganas de diseñar en Canva o editar. Te lo pego abajo tal cual está: recortámelo para subirlo hoy mismo en formato texto plano (para un Reel de 7 segundos sobre una foto de mi galería o 2 historias simples), sin perder mi voz ni agregar relleno.",
+        isExec: true
+      }
+    };
+
+    let currentOption = 1;
+    let breathTimer = null;
+
+    function goTo(step) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.dot').forEach((d, idx) => {
+        d.classList.toggle('active', idx < step);
+      });
+
+      const target = document.getElementById('screen-' + step);
+      if (target) target.classList.add('active');
+
+      if (step === 1) {
+        startBreath();
+      } else {
+        stopBreath();
+      }
+
+      if (step === 4) {
+        const d = data[currentOption];
+        document.getElementById('alchemy-title').innerHTML = d.alchemyTitle;
+        document.getElementById('alchemy-intro').innerHTML = d.alchemyIntro;
+        document.getElementById('alchemy-mirror').innerHTML = d.mirror;
+        document.getElementById('alchemy-prompt').textContent = d.prompt;
+        document.getElementById('toast-alchemy').textContent = "";
+      }
+    }
+
+    function selectOption(num) {
+      currentOption = num;
+      document.getElementById('selected-quote').textContent = data[num].quote;
+      goTo(3);
+    }
+
+    function showNoShift() {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-noshift').classList.add('active');
+      const d = data[currentOption];
+      document.getElementById('noshift-title').innerHTML = d.noShiftTitle;
+      document.getElementById('noshift-what').innerHTML = d.noShiftWhat;
+      document.getElementById('noshift-action').innerHTML = d.noShiftAction;
+
+      const wrap = document.getElementById('noshift-prompt-wrap');
+      if (d.isExec) {
+        wrap.style.display = 'block';
+        document.getElementById('noshift-prompt').textContent = d.prompt;
+        document.getElementById('toast-noshift').textContent = "";
+      } else {
+        wrap.style.display = 'none';
+      }
+    }
+
+    function copyText(elId, toastId) {
+      const text = document.getElementById(elId).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById(toastId);
+        toast.textContent = "✓ Copiado. Pegalo en tu bot y contale en crudo.";
+        setTimeout(() => { toast.textContent = ""; }, 3500);
+      });
+    }
+
+    function startBreath() {
+      stopBreath();
+      const ring = document.getElementById('breath-ring');
+      const count = document.getElementById('breath-count');
+      let cycle = 1;
+
+      function runCycle() {
+        if (cycle > 3) {
+          ring.className = "breath-ring";
+          ring.textContent = "Listo";
+          count.textContent = "Ya podés pasar al siguiente paso cuando quieras.";
+          return;
+        }
+        ring.className = "breath-ring inhale";
+        ring.textContent = "Inhalá...";
+        count.textContent = `Respiración ${cycle} de 3 · Hacé espacio`;
+
+        breathTimer = setTimeout(() => {
+          ring.className = "breath-ring exhale";
+          ring.textContent = "Soltá largo...";
+          breathTimer = setTimeout(() => {
+            cycle++;
+            runCycle();
+          }, 6000);
+        }, 4000);
+      }
+
+      runCycle();
+    }
+
+    function stopBreath() {
+      if (breathTimer) clearTimeout(breathTimer);
+    }
+
+    startBreath();
+  </script>
+</body>
+</html>
