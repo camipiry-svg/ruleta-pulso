@@ -182,10 +182,8 @@
     .btn-primary:hover { opacity: 0.92; }
     .btn-soft { background: #f5f0ea; color: var(--ink); margin-top: 8px; }
     .btn-soft:hover { background: #ece4db; }
-    .btn-mint { background: var(--mint); color: var(--mint-dark); }
-    .btn-mint:hover { opacity: 0.9; }
 
-    /* Chips de sensaciones (Paso 4A) */
+    /* Chips de sensaciones (Paso 4) */
     .chips {
       display: flex;
       flex-wrap: wrap;
@@ -311,7 +309,7 @@
       padding: 14px 16px;
       font-size: 13px;
       line-height: 1.5;
-      margin: 8px 0 12px;
+      margin: 10px 0 10px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       user-select: all;
       white-space: pre-wrap;
@@ -358,7 +356,7 @@
       <div class="dot" id="dot-5"></div>
     </div>
 
-    <!-- PASO 1: FRENO FISIOLÓGICO (VALIDACIÓN REAL) -->
+    <!-- PASO 1 -->
     <div class="screen active" id="screen-1">
       <div class="eyebrow">Paso 1</div>
       <h2>Tu cuerpo no está exagerando.</h2>
@@ -372,7 +370,7 @@
       </div>
     </div>
 
-    <!-- PASO 2: SEPARAR EL HECHO DE LA HISTORIA -->
+    <!-- PASO 2 -->
     <div class="screen" id="screen-2">
       <div class="eyebrow">Paso 2</div>
       <h2>Qué es lo que está pasando hoy de verdad?</h2>
@@ -390,9 +388,9 @@
       </div>
     </div>
 
-    <!-- PASO 3: OPCIÓN 1 (TANGIBLE) -->
+    <!-- PASO 3 -->
     <div class="screen" id="screen-3">
-      <div class="eyebrow">Paso 3 · Opción 1 (Tangible)</div>
+      <div class="eyebrow">Paso 3</div>
       <div class="path-note">
         <strong>Primero bajamos la urgencia en lo concreto.</strong> Esta opción aumenta tus posibilidades de venta de manera tangible porque separa la desesperación de la comunicación.
       </div>
@@ -402,7 +400,7 @@
 
       <div id="opt2-divider" style="margin-top: 18px; padding-top: 14px; border-top: 1px dashed #dfd6cc;">
         <p style="font-size: 13px; color: #66615d; margin-bottom: 10px;">
-          <strong>Opción 2 (Alquimia · Opcional):</strong> Si ya tenés esta acción clara y querés usar esa urgencia para conectar desde el servicio, hacé el mini body-talk de 2 pasos:
+          <strong>Opción 2 (Alquimia · Opcional):</strong> Si ya tenés esta acción clara y querés usar esa urgencia para conectar desde el servicio, hacé el ejercicio de alquimia de 2 pasos:
         </p>
         <button class="btn btn-soft" onclick="goTo(4)">Ir a Opción 2: usar la urgencia para conectar →</button>
       </div>
@@ -412,9 +410,9 @@
       </div>
     </div>
 
-    <!-- PASO 4: MINI BODY-TALK (QUÉ TE DARÍA ESA PLATA + EXPANDIR) -->
+    <!-- PASO 4 -->
     <div class="screen" id="screen-4">
-      <div class="eyebrow">Paso 4 · Mini body-talk</div>
+      <div class="eyebrow">Paso 4</div>
       <h2>En el fondo, qué te daría esa plata?</h2>
       <p>Más allá del número, elegí la sensación real que te resolvería tenerla hoy:</p>
 
@@ -441,9 +439,9 @@
       </div>
     </div>
 
-    <!-- PASO 5: ESPEJO + PROMPT CONECTADO -->
+    <!-- PASO 5 -->
     <div class="screen" id="screen-5">
-      <div class="eyebrow">Paso 5 · Alquimia al servicio</div>
+      <div class="eyebrow">Paso 5</div>
       <h2>Ahora conectá esa sensación con ella.</h2>
       <div class="callout lavender" id="mirror-text"></div>
       <p class="connector">No tenés que contestar acá. Dejá que te venga una escena cotidiana suya, copiá este prompt y contásela en crudo a tu bot:</p>
@@ -539,11 +537,23 @@
       btn.classList.add('selected');
       const res = document.getElementById('audit-res');
       if (choice === '1') {
-        res.innerHTML = '<strong>El siguiente paso acá es conectar:</strong> No te faltan clientas, falta volver a hablarle directo a lo que ella está buscando hoy. Vamos al mini body-talk para bajarlo a una pieza real:<br><button class="btn btn-primary" style="margin-top:10px;" onclick="goTo(4)">Ir directo al mini body-talk →</button>';
+        res.innerHTML = '<strong>El siguiente paso acá es conectar:</strong> No te faltan clientas, falta volver a hablarle directo a lo que ella está buscando hoy. Pasá al ejercicio de alquimia para bajarlo a una pieza real:<br><button class="btn btn-primary" style="margin-top:10px;" onclick="goTo(4)">Ir al ejercicio de alquimia →</button>';
       } else if (choice === '2') {
-        res.innerHTML = "<strong>Tu acción de hoy:</strong> Hacé 1 historia directa diciendo qué ofrecés y qué tienen que responder si quieren detalles.<br><span style='font-size:12.5px; opacity:0.85;'>El silencio casi nunca es “mi negocio murió”: casi siempre es uno de estos tres eslabones suelto.</span>";
+        res.innerHTML = `
+          <strong>Tu acción de hoy:</strong> Hacé 1 historia directa diciendo qué ofrecés y qué tienen que responder si quieren detalles.
+          <div class="prompt-box" id="audit-puente">Por si no lo conté claro estos días: tengo [X cupos / abierto mi espacio] de [NOMBRE DE TU OFERTA] para ayudarte a lograr [RESULTADO CONCRETO]. Si te sirve saber si es para vos, respondeme con la palabra [PALABRA CLAVE] y te cuento por privado.</div>
+          <button class="btn btn-primary" onclick="copyText('audit-puente', 'toast-puente')">Copiar plantilla de historia</button>
+          <div class="copied-toast" id="toast-puente"></div>
+          <span style="font-size:12.5px; opacity:0.85; display:block; margin-top:6px;">El silencio casi nunca es “mi negocio murió”: casi siempre es uno de estos tres eslabones sueltos.</span>
+        `;
       } else {
-        res.innerHTML = "<strong>Tu acción de hoy:</strong> Escribile a 2 o 3 de esas personas que ya mostraron interés y cerrá la conversación pendiente.<br><span style='font-size:12.5px; opacity:0.85;'>El silencio casi nunca es “mi negocio murió”: casi siempre es uno de estos tres eslabones suelto.</span>";
+        res.innerHTML = `
+          <strong>Tu acción de hoy:</strong> Escribile a 2 o 3 de esas personas que ya mostraron interés y cerrá la conversación pendiente.
+          <div class="prompt-box" id="audit-conv">Hola [Nombre], retomo esto que hablamos el otro día sobre [TEMA/OFERTA] por si seguís queriendo resolverlo este mes. Quedaron [X lugares / puedo arrancar esta semana]. Avisame si te interesa que avancemos o si por ahora lo dejás para más adelante, cero presión.</div>
+          <button class="btn btn-primary" onclick="copyText('audit-conv', 'toast-conv')">Copiar mensaje de seguimiento</button>
+          <div class="copied-toast" id="toast-conv"></div>
+          <span style="font-size:12.5px; opacity:0.85; display:block; margin-top:6px;">El silencio casi nunca es “mi negocio murió”: casi siempre es uno de estos tres eslabones sueltos.</span>
+        `;
       }
       res.classList.add('show');
     }
@@ -553,9 +563,19 @@
       btn.classList.add('selected');
       const res = document.getElementById('offer-res');
       if (choice === 'none') {
-        res.innerHTML = "<strong>Tu acción de hoy:</strong> Falta claridad en el <em>para quién</em> y el <em>qué resuelve</em>, no en tu capacidad. No la des por muerta hasta haberla mostrado 10 veces de forma literal.";
+        res.innerHTML = `
+          <strong>Tu acción de hoy:</strong> Falta claridad en el <em>para quién</em> y el <em>qué resuelve</em>, no en tu capacidad. No la des por muerta hasta haberla mostrado 10 veces de forma literal.
+          <div class="prompt-box" id="offer-none-prompt">Tengo esta oferta pero todavía nadie me preguntó por ella: [CONTÁ EN 2 LÍNEAS QUÉ ES Y QUÉ INCLUYE]. Ayudame a reescribir en 3 frases bien literales para quién es, qué problema exacto resuelve hoy y cómo se entra (cero metáforas, cero frases lindas que confunden).</div>
+          <button class="btn btn-primary" onclick="copyText('offer-none-prompt', 'toast-offer-none')">Copiar prompt para clarificar mi oferta</button>
+          <div class="copied-toast" id="toast-offer-none"></div>
+        `;
       } else {
-        res.innerHTML = "<strong>Tu acción de hoy:</strong> Revisá qué duda puntual se repitió (tiempo, plata, miedo a no sostenerlo) y respondé <strong>solo esa duda</strong> en una historia o mensaje directo hoy.";
+        res.innerHTML = `
+          <strong>Tu acción de hoy:</strong> Revisá qué duda puntual se repitió (tiempo, plata, miedo a no sostenerlo) y respondé <strong>solo esa duda</strong> en una historia o post hoy.
+          <div class="prompt-box" id="offer-asked-prompt">Me preguntaron por mi oferta pero no cerraron. La objeción o duda que más se repite es: [ESCRIBÍ LA DUDA: ej. "no tengo tiempo", "no sé si me va a servir", "ahora estoy justa de plata"]. Armame 1 pieza corta (o 2 historias) que desarme puntualmente esa objeción con honestidad y calma, sin sonar a la defensiva ni presionar para que compren.</div>
+          <button class="btn btn-primary" onclick="copyText('offer-asked-prompt', 'toast-offer-asked')">Copiar prompt para responder objeciones</button>
+          <div class="copied-toast" id="toast-offer-asked"></div>
+        `;
       }
       res.classList.add('show');
     }
