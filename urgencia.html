@@ -287,14 +287,17 @@
 
     .callout {
       border-radius: 16px;
-      padding: 15px 16px;
-      margin: 10px 0 12px;
-      font-size: 14px;
+      padding: 16px 18px;
+      margin: 12px 0 16px;
+      font-size: 14.5px;
+      line-height: 1.5;
     }
 
     .callout.mint { background: var(--mint); color: var(--mint-dark); }
     .callout.pink { background: var(--pink); }
     .callout.lavender { background: var(--lavender); }
+    .callout.peach { background: var(--peach); }
+    .callout.yellow { background: var(--yellow); }
 
     .connector {
       font-size: 13.5px;
@@ -410,6 +413,68 @@
       </div>
     </div>
 
+    <!-- MICRO-PANTALLA A: SEPARAR LA CARGA (FOCUSING) -->
+    <div class="screen" id="screen-prep-1">
+      <div class="eyebrow">Antes de escribir · 1 de 3</div>
+      <h2>Corré la urgencia un metro.</h2>
+      <div class="callout pink">
+        Notá la urgencia en tu cuerpo. Ahora imaginate que la sacás <strong>un metro hacia afuera</strong> y la apoyás al lado de tu silla un minuto.
+      </div>
+      <p>No la tirás ni la negás: solo la dejás esperando ahí mientras hablás, para que no escriba por vos.</p>
+
+      <button class="btn btn-primary" onclick="goToScreen('screen-prep-2', 3)">Ya la dejé a un lado →</button>
+
+      <div class="footer-nav">
+        <button class="link-btn" onclick="goTo(3)">← Volver</button>
+      </div>
+    </div>
+
+    <!-- MICRO-PANTALLA B: EJE DE PARES (POLIVAGAL) -->
+    <div class="screen" id="screen-prep-2">
+      <div class="eyebrow">Antes de escribir · 2 de 3</div>
+      <h2>Volvé a tu eje de pares.</h2>
+      <div class="callout lavender">
+        Apoyá la espalda en la silla y soltá la mandíbula.
+      </div>
+      <p>Recordá: no le estás pidiendo un favor ni le estás salvando la vida. Son dos adultas eligiendo si hoy les sirve trabajar juntas.</p>
+
+      <button class="btn btn-primary" onclick="goToScreen('screen-prep-3', 3)">Listo, estoy en eje →</button>
+
+      <div class="footer-nav">
+        <button class="link-btn" onclick="goToScreen('screen-prep-1', 3)">← Volver</button>
+      </div>
+    </div>
+
+    <!-- MICRO-PANTALLA C: PLAN B + MENSAJE LISTO -->
+    <div class="screen" id="screen-prep-3">
+      <div class="eyebrow">Antes de escribir · 3 de 3</div>
+      <h2>Esta persona no es tu única puerta.</h2>
+      <div class="callout yellow">
+        Antes de copiar el mensaje, nombrá mentalmente a <strong>otras 2 personas</strong> a las que podrías escribirles mañana. Esta conversación es solo una prueba, no tu único salvavidas.
+      </div>
+
+      <p class="connector" id="prep-msg-intro"></p>
+      <div class="prompt-box" id="prep-msg-box"></div>
+      <button class="btn btn-primary" onclick="copyText('prep-msg-box', 'toast-prep-msg')">Copiar mensaje</button>
+      <div class="copied-toast" id="toast-prep-msg"></div>
+
+      <div class="path-note" style="margin-top: 12px;">
+        <strong>Cuando te responda:</strong> si te pregunta el precio, dalo sin pedir perdón y sin agregar un descuento que nadie te pidió. Si te dice que no, hoy solo significa <em>no es su momento</em>.
+      </div>
+
+      <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed #dfd6cc;">
+        <p style="font-size: 13px; color: #66615d; margin-bottom: 8px;">
+          <strong>Opción 2 (Alquimia · Opcional):</strong> Si ya mandaste el mensaje y querés usar esa urgencia para conectar desde el servicio:
+        </p>
+        <button class="btn btn-soft" onclick="goTo(4)">Ir a Opción 2: usar la urgencia para conectar →</button>
+      </div>
+
+      <div class="footer-nav">
+        <button class="link-btn" onclick="goToScreen('screen-prep-2', 3)">← Volver</button>
+        <button class="link-btn" onclick="goTo(1)">Reiniciar</button>
+      </div>
+    </div>
+
     <!-- PASO 4 -->
     <div class="screen" id="screen-4">
       <div class="eyebrow">Paso 4</div>
@@ -444,10 +509,10 @@
       <div class="eyebrow">Paso 5</div>
       <h2>Ahora conectá esa sensación con ella.</h2>
       <div class="callout lavender" id="mirror-text"></div>
-      <p class="connector">No tenés que contestar acá. Dejá que te venga una escena cotidiana suya, copiá este prompt y contásela en crudo a tu bot:</p>
+      <p class="connector">No tenés que contestar acá. Dejá que te venga una escena cotidiana suya, copiá este prompt, <strong>pegalo en el bot de co-creación</strong> y contásela en crudo:</p>
 
       <div class="prompt-box" id="alchemy-prompt"></div>
-      <button class="btn btn-primary" onclick="copyText('alchemy-prompt', 'toast-alchemy')">Copiar prompt para mi bot</button>
+      <button class="btn btn-primary" onclick="copyText('alchemy-prompt', 'toast-alchemy')">Copiar prompt para el bot de co-creación</button>
       <div class="copied-toast" id="toast-alchemy"></div>
 
       <div class="footer-nav">
@@ -477,23 +542,51 @@
       }
     };
 
+    const messages = {
+      circle: {
+        intro: "Ahora sí, adaptá lo que está entre corchetes y mandalo a esas 3 personas:",
+        text: "Hola [Nombre], pensé en vos hoy porque estoy abriendo [X cupos / 1 espacio corto de Y] para trabajar puntualmente [resultado concreto]. No sé si hoy estás en ese momento, pero si te sirve resolver esto antes de que termine el mes, avisame y te paso los detalles."
+      },
+      followup: {
+        intro: "Ahora sí, adaptá lo que está entre corchetes y mandalo a esas 2 o 3 personas:",
+        text: "Hola [Nombre], me quedé pensando en lo que hablamos el otro día sobre [TEMA/OFERTA] por si seguís queriendo resolverlo este mes. Quedaron [X lugares / puedo arrancar esta semana] para [objetivo o promesa concreta]. Avisame si te interesa que avancemos o si por ahora lo dejás para más adelante."
+      }
+    };
+
     let currentOption = 1;
+    let currentMsgKey = "circle";
     let chosenFeeling = "tranquilidad";
     let timer1 = null;
     let state1 = "idle";
     let timer4 = null;
     let state4 = "idle";
 
+    function startPrepFlow(msgKey) {
+      currentMsgKey = msgKey;
+      document.getElementById('prep-msg-intro').textContent = messages[msgKey].intro;
+      document.getElementById('prep-msg-box').textContent = messages[msgKey].text;
+      document.getElementById('toast-prep-msg').textContent = "";
+      goToScreen('screen-prep-1', 3);
+    }
+
+    function goToScreen(screenId, activeDotCount) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.dot').forEach((d, idx) => {
+        d.classList.toggle('active', idx < activeDotCount);
+      });
+      const target = document.getElementById(screenId);
+      if (target) target.classList.add('active');
+      if (timer1) clearTimeout(timer1);
+      if (timer4) clearTimeout(timer4);
+    }
+
     function buildTacticalHTML(num) {
       if (num === 1) {
         return `
           <div class="callout mint">
-            <strong>Qué hacer ahora:</strong> Elegí <strong>3 personas</strong> que te compraron antes o te pidieron info en los últimos meses y mandales un mensaje directo con una propuesta concreta, sin pedir permiso ni dar lástima.
+            <strong>Qué hacer ahora:</strong> Elegí <strong>3 personas</strong> que te compraron antes o te pidieron info en los últimos meses. Antes de darte el mensaje para copiar, vamos a hacer 3 pasos rápidos para que no salga desde la desesperación.
           </div>
-          <p class="connector">Adaptá lo que está entre corchetes y envialo hoy:</p>
-          <div class="prompt-box" id="tactical-msg">Hola [Nombre], pensé en vos hoy porque estoy abriendo [X cupos / 1 espacio corto de Y] para trabajar puntualmente [resultado concreto]. No sé si hoy estás en ese momento, pero si te sirve resolver esto antes de que termine el mes, avisame y te paso los detalles.</div>
-          <button class="btn btn-primary" onclick="copyText('tactical-msg', 'toast-msg')">Copiar mensaje base</button>
-          <div class="copied-toast" id="toast-msg"></div>
+          <button class="btn btn-primary" onclick="startPrepFlow('circle')">Preparar el estado antes de enviar →</button>
         `;
       }
       if (num === 2) {
@@ -522,10 +615,10 @@
       if (num === 4) {
         return `
           <div class="callout mint">
-            <strong>Qué hacer ahora:</strong> Hoy no inventes contenido largo ni te justifiques. Llevate este prompt para que tu bot te redacte 1 historia corta y 1 mensaje directo claro y firme.
+            <strong>Qué hacer ahora:</strong> Hoy no inventes contenido largo ni te justifiques. Copiá este prompt y <strong>pegalo en el bot de co-creación</strong> para que te redacte 1 historia corta y 1 mensaje directo claro y firme.
           </div>
           <div class="prompt-box" id="tactical-inv">Tengo una oferta lista pero me cuesta ofrecerla directo sin sentir que molesto o que parezco desesperada. Te cuento brevemente qué es y para quién es: [CONTÁ EN 2 LÍNEAS]. Redactame 1 sola historia corta (y 1 opción de mensaje directo para responder si me escriben) que sea clara, segura y sin rodeos ni frases de venta agresiva.</div>
-          <button class="btn btn-primary" onclick="copyText('tactical-inv', 'toast-inv')">Copiar prompt de invitación limpia</button>
+          <button class="btn btn-primary" onclick="copyText('tactical-inv', 'toast-inv')">Copiar prompt para el bot de co-creación</button>
           <div class="copied-toast" id="toast-inv"></div>
         `;
       }
@@ -536,23 +629,26 @@
       btn.parentElement.querySelectorAll('.audit-btn').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
       const res = document.getElementById('audit-res');
+      const divider = document.getElementById('opt2-divider');
+
       if (choice === '1') {
+        if (divider) divider.style.display = 'none';
         res.innerHTML = '<strong>El siguiente paso acá es conectar:</strong> No te faltan clientas, falta volver a hablarle directo a lo que ella está buscando hoy. Pasá al ejercicio de alquimia para bajarlo a una pieza real:<br><button class="btn btn-primary" style="margin-top:10px;" onclick="goTo(4)">Ir al ejercicio de alquimia →</button>';
       } else if (choice === '2') {
+        if (divider) divider.style.display = 'block';
         res.innerHTML = `
-          <strong>Tu acción de hoy:</strong> Hacé 1 historia directa diciendo qué ofrecés y qué tienen que responder si quieren detalles.
-          <div class="prompt-box" id="audit-puente">Por si no lo conté claro estos días: tengo [X cupos / abierto mi espacio] de [NOMBRE DE TU OFERTA] para ayudarte a lograr [RESULTADO CONCRETO]. Si te sirve saber si es para vos, respondeme con la palabra [PALABRA CLAVE] y te cuento por privado.</div>
-          <button class="btn btn-primary" onclick="copyText('audit-puente', 'toast-puente')">Copiar plantilla de historia</button>
+          <strong>Tu acción de hoy:</strong> Copiá este prompt y <strong>pegalo en el bot de co-creación</strong> para que te arme 1 historia directa (o una secuencia corta) diciendo qué ofrecés y cómo entrar.
+          <div class="prompt-box" id="audit-puente">Hace días que no cuento de forma clara qué estoy ofreciendo y cómo se entra. Te paso los datos de mi oferta: [QUÉ ES, PARA QUIÉN, QUÉ RESULTADO CONCRETO Y QUÉ PALABRA CLAVE TIENEN QUE RESPONDER]. Armame 1 historia directa (o una secuencia corta de 2 historias) para comunicarlo hoy sin rodeos, sin sonar desesperada y con un llamado a la acción claro.</div>
+          <button class="btn btn-primary" onclick="copyText('audit-puente', 'toast-puente')">Copiar prompt para el bot de co-creación</button>
           <div class="copied-toast" id="toast-puente"></div>
           <span style="font-size:12.5px; opacity:0.85; display:block; margin-top:6px;">El silencio casi nunca es “mi negocio murió”: casi siempre es uno de estos tres eslabones sueltos.</span>
         `;
       } else {
+        if (divider) divider.style.display = 'block';
         res.innerHTML = `
-          <strong>Tu acción de hoy:</strong> Escribile a 2 o 3 de esas personas que ya mostraron interés y cerrá la conversación pendiente.
-          <div class="prompt-box" id="audit-conv">Hola [Nombre], retomo esto que hablamos el otro día sobre [TEMA/OFERTA] por si seguís queriendo resolverlo este mes. Quedaron [X lugares / puedo arrancar esta semana]. Avisame si te interesa que avancemos o si por ahora lo dejás para más adelante, cero presión.</div>
-          <button class="btn btn-primary" onclick="copyText('audit-conv', 'toast-conv')">Copiar mensaje de seguimiento</button>
-          <div class="copied-toast" id="toast-conv"></div>
-          <span style="font-size:12.5px; opacity:0.85; display:block; margin-top:6px;">El silencio casi nunca es “mi negocio murió”: casi siempre es uno de estos tres eslabones sueltos.</span>
+          <strong>Tu acción de hoy:</strong> Escribile a 2 o 3 de esas personas que ya mostraron interés y cerrá la conversación pendiente. Antes de darte el mensaje para copiar, vamos a hacer 3 pasos rápidos para que no salga desde la urgencia.
+          <button class="btn btn-primary" style="margin-top:10px;" onclick="startPrepFlow('followup')">Preparar el estado antes de enviar →</button>
+          <span style="font-size:12.5px; opacity:0.85; display:block; margin-top:8px;">El silencio casi nunca es “mi negocio murió”: casi siempre es uno de estos tres eslabones sueltos.</span>
         `;
       }
       res.classList.add('show');
@@ -564,16 +660,16 @@
       const res = document.getElementById('offer-res');
       if (choice === 'none') {
         res.innerHTML = `
-          <strong>Tu acción de hoy:</strong> Falta claridad en el <em>para quién</em> y el <em>qué resuelve</em>, no en tu capacidad. No la des por muerta hasta haberla mostrado 10 veces de forma literal.
+          <strong>Tu acción de hoy:</strong> Falta claridad en el <em>para quién</em> y el <em>qué resuelve</em>, no en tu capacidad. Copiá este prompt y <strong>pegalo en el bot de co-creación</strong>:
           <div class="prompt-box" id="offer-none-prompt">Tengo esta oferta pero todavía nadie me preguntó por ella: [CONTÁ EN 2 LÍNEAS QUÉ ES Y QUÉ INCLUYE]. Ayudame a reescribir en 3 frases bien literales para quién es, qué problema exacto resuelve hoy y cómo se entra (cero metáforas, cero frases lindas que confunden).</div>
-          <button class="btn btn-primary" onclick="copyText('offer-none-prompt', 'toast-offer-none')">Copiar prompt para clarificar mi oferta</button>
+          <button class="btn btn-primary" onclick="copyText('offer-none-prompt', 'toast-offer-none')">Copiar prompt para el bot de co-creación</button>
           <div class="copied-toast" id="toast-offer-none"></div>
         `;
       } else {
         res.innerHTML = `
-          <strong>Tu acción de hoy:</strong> Revisá qué duda puntual se repitió (tiempo, plata, miedo a no sostenerlo) y respondé <strong>solo esa duda</strong> en una historia o post hoy.
+          <strong>Tu acción de hoy:</strong> Revisá qué duda puntual se repitió (tiempo, plata, miedo a no sostenerlo). Copiá este prompt y <strong>pegalo en el bot de co-creación</strong>:
           <div class="prompt-box" id="offer-asked-prompt">Me preguntaron por mi oferta pero no cerraron. La objeción o duda que más se repite es: [ESCRIBÍ LA DUDA: ej. "no tengo tiempo", "no sé si me va a servir", "ahora estoy justa de plata"]. Armame 1 pieza corta (o 2 historias) que desarme puntualmente esa objeción con honestidad y calma, sin sonar a la defensiva ni presionar para que compren.</div>
-          <button class="btn btn-primary" onclick="copyText('offer-asked-prompt', 'toast-offer-asked')">Copiar prompt para responder objeciones</button>
+          <button class="btn btn-primary" onclick="copyText('offer-asked-prompt', 'toast-offer-asked')">Copiar prompt para el bot de co-creación</button>
           <div class="copied-toast" id="toast-offer-asked"></div>
         `;
       }
@@ -590,16 +686,7 @@
     }
 
     function goTo(step) {
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.dot').forEach((d, idx) => {
-        d.classList.toggle('active', idx < step);
-      });
-
-      const target = document.getElementById('screen-' + step);
-      if (target) target.classList.add('active');
-
-      if (timer1) clearTimeout(timer1);
-      if (timer4) clearTimeout(timer4);
+      goToScreen('screen-' + step, step);
 
       if (step === 1) resetCircle1();
 
@@ -608,6 +695,8 @@
         document.getElementById('tactical-title').innerHTML = d.title;
         document.getElementById('tactical-what').innerHTML = d.what;
         document.getElementById('tactical-body').innerHTML = buildTacticalHTML(currentOption);
+        const divider = document.getElementById('opt2-divider');
+        if (divider) divider.style.display = (currentOption === 1) ? 'none' : 'block';
       }
 
       if (step === 4) {
