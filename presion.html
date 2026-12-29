@@ -17,7 +17,6 @@
       --peach: #ffdcc8;
       --pink: #ffd6e7;
       --yellow: #fff1b8;
-      --radius: 20px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -36,7 +35,7 @@
 
     .widget {
       width: 100%;
-      max-width: 560px;
+      max-width: 540px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 28px;
@@ -47,12 +46,12 @@
 
     .progress {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       margin-bottom: 22px;
     }
 
     .dot {
-      height: 5px;
+      height: 4.5px;
       flex: 1;
       border-radius: 99px;
       background: #efe9e2;
@@ -91,42 +90,53 @@
       margin-bottom: 14px;
     }
 
-    /* Círculo de respiración */
+    /* Círculo de respiración con botón central */
     .breath-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin: 22px 0 14px;
-      min-height: 185px;
+      margin: 24px 0 10px;
+      min-height: 205px;
     }
 
     .breath-ring {
-      width: 120px;
-      height: 120px;
+      width: 142px;
+      height: 142px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, var(--pink), var(--lavender));
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
+      text-align: center;
+      padding: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--ink);
-      text-align: center;
-      padding: 12px;
+      border: none;
+      cursor: pointer;
       box-shadow: 0 0 0 0 rgba(228, 217, 255, 0.7);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .breath-ring:hover { transform: scale(1.03); }
+
+    .breath-ring.mint-ring {
+      background: radial-gradient(circle at 30% 30%, var(--mint), var(--lavender));
     }
 
     .breath-ring.inhale {
-      transform: scale(1.32);
-      transition: transform 4s cubic-bezier(0.37, 0, 0.63, 1);
-      box-shadow: 0 0 0 18px rgba(201, 242, 227, 0.45);
+      transform: scale(1.3);
+      transition: transform 4s cubic-bezier(0.37, 0, 0.63, 1), box-shadow 4s ease;
+      box-shadow: 0 0 0 22px rgba(201, 242, 227, 0.48);
+      cursor: default;
     }
 
     .breath-ring.exhale {
       transform: scale(0.95);
-      transition: transform 6s cubic-bezier(0.37, 0, 0.63, 1);
-      box-shadow: 0 0 0 0 rgba(228, 217, 255, 0.0);
+      transition: transform 6s cubic-bezier(0.37, 0, 0.63, 1), box-shadow 6s ease;
+      box-shadow: 0 0 0 0 rgba(228, 217, 255, 0);
+      cursor: default;
     }
 
     .breath-count {
@@ -134,6 +144,8 @@
       font-size: 12.5px;
       color: var(--muted);
       font-weight: 500;
+      min-height: 18px;
+      text-align: center;
     }
 
     .repeat-btn {
@@ -147,11 +159,56 @@
       cursor: pointer;
       margin-top: 10px;
       transition: all 0.2s ease;
+      display: none;
     }
 
-    .repeat-btn:hover {
-      background: #f5f0ea;
-      color: var(--ink);
+    .repeat-btn.show { display: inline-block; }
+    .repeat-btn:hover { background: #f5f0ea; color: var(--ink); }
+
+    /* Escaneo corporal minimalista (Paso 2) */
+    .scan-box {
+      position: relative;
+      background: #faf7f4;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin: 16px 0 18px;
+      overflow: hidden;
+    }
+
+    .scan-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 28px;
+      background: linear-gradient(180deg, rgba(228,217,255,0) 0%, rgba(228,217,255,0.55) 50%, rgba(201,242,227,0) 100%);
+      top: -30px;
+      animation: bodyScan 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes bodyScan {
+      0% { top: -30px; }
+      50% { top: calc(100% - 10px); }
+      100% { top: -30px; }
+    }
+
+    .scan-zones {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .zone {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 99px;
+      transition: all 0.2s ease;
     }
 
     /* Botones */
@@ -181,7 +238,7 @@
       margin-top: 16px;
     }
 
-    /* Opciones Pantalla 2 */
+    /* Opciones */
     .options {
       display: flex;
       flex-direction: column;
@@ -207,13 +264,12 @@
     .opt-btn:nth-child(3):hover { background: var(--peach); border-color: #f5be9f; }
     .opt-btn:nth-child(4):hover { background: var(--mint); border-color: #9de2c8; }
 
-    /* Caja de relato */
     .quote-box {
       background: #faf5ef;
       border: 1px dashed #d8cdc0;
       border-radius: 16px;
       padding: 16px 18px;
-      margin: 12px 0 14px;
+      margin: 10px 0 16px;
       text-align: center;
       font-size: 15px;
       font-weight: 600;
@@ -224,9 +280,9 @@
       background: #f8f6f3;
       border-left: 3px solid var(--ink);
       border-radius: 0 12px 12px 0;
-      padding: 12px 14px;
-      margin: 16px 0 12px;
-      font-size: 14px;
+      padding: 14px 16px;
+      margin: 14px 0 16px;
+      font-size: 14.5px;
       color: #3d3936;
     }
 
@@ -297,28 +353,69 @@
       <div class="dot" id="dot-2"></div>
       <div class="dot" id="dot-3"></div>
       <div class="dot" id="dot-4"></div>
+      <div class="dot" id="dot-5"></div>
+      <div class="dot" id="dot-6"></div>
+      <div class="dot" id="dot-7"></div>
     </div>
 
-    <!-- PANTALLA 1 -->
+    <!-- PASO 1: SOLO RESPIRAR -->
     <div class="screen active" id="screen-1">
       <div class="eyebrow">Paso 1</div>
-      <h2>Antes de hacer nada, dale lugar.</h2>
-      <p>Apoyá bien los dos pies en el piso y soltá el aire con una exhalación larga. No busques calmar la presión ni sacártela de encima: solo ubicá en qué punto exacto de tu cuerpo está (garganta? pecho? mandíbula? manos?).</p>
-      <p>Imaginá que con cada inhalación hacés un poco más de espacio en esa parte para que la presión lo habite.</p>
+      <h2>Antes de hacer nada, respirá.</h2>
+      <p>Apoyá bien los dos pies en el piso. No busques calmar la presión todavía: solo soltá el aire largo dos veces.</p>
 
       <div class="breath-wrap">
-        <div class="breath-ring" id="breath-ring">Listo para respirar</div>
-        <div class="breath-count" id="breath-count">3 ciclos cortos (inhalá 4s · exhalá 6s)</div>
-        <button class="repeat-btn" onclick="startBreath()">↺ Repetir respiraciones</button>
+        <button class="breath-ring" id="breath-ring-1" onclick="handleCircle1()">Empezar a respirar</button>
+        <div class="breath-count" id="breath-count-1">2 ciclos cortos (inhalá 4s · exhalá 6s)</div>
+        <button class="repeat-btn" id="repeat-1" onclick="startBreath1()">↺ Repetir respiraciones</button>
       </div>
-
-      <button class="btn btn-primary" onclick="goTo(2)">Ya lo ubiqué →</button>
     </div>
 
-    <!-- PANTALLA 2 -->
+    <!-- PASO 2: ESCANEO CORPORAL MINIMALISTA -->
     <div class="screen" id="screen-2">
       <div class="eyebrow">Paso 2</div>
-      <h2>Si ese punto de tu cuerpo tuviera voz, ¿qué diría hoy?</h2>
+      <h2>Escaneá en silencio.</h2>
+      <p>Sin apuro, recorré tu cuerpo de arriba hacia abajo y fijate en qué punto exacto se siente la presión hoy.</p>
+
+      <div class="scan-box">
+        <div class="scan-line"></div>
+        <div class="scan-zones">
+          <div class="zone">Mandíbula / cara</div>
+          <div class="zone">Garganta</div>
+          <div class="zone">Pecho / hombros</div>
+          <div class="zone">Panza / estómago</div>
+          <div class="zone">Manos</div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" onclick="goTo(3)">Ya la ubiqué →</button>
+
+      <div class="footer-nav">
+        <button class="link-btn" onclick="goTo(1)">← Volver</button>
+      </div>
+    </div>
+
+    <!-- PASO 3: EXPANDIR ESE PUNTO -->
+    <div class="screen" id="screen-3">
+      <div class="eyebrow">Paso 3</div>
+      <h2>Hacele lugar a ese punto.</h2>
+      <p>Con la atención puesta en ese lugar exacto, imaginá que con cada inhalación se hace un poquito más de espacio alrededor de la presión.</p>
+
+      <div class="breath-wrap">
+        <button class="breath-ring mint-ring" id="breath-ring-3" onclick="handleCircle3()">Expandir</button>
+        <div class="breath-count" id="breath-count-3">2 respiraciones para abrir espacio</div>
+        <button class="repeat-btn" id="repeat-3" onclick="startBreath3()">↺ Repetir expansión</button>
+      </div>
+
+      <div class="footer-nav">
+        <button class="link-btn" onclick="goTo(2)">← Volver</button>
+      </div>
+    </div>
+
+    <!-- PASO 4: LA VOZ DEL RELATO -->
+    <div class="screen" id="screen-4">
+      <div class="eyebrow">Paso 4</div>
+      <h2>Si ese punto de tu cuerpo tuviera voz, qué diría hoy?</h2>
       <p>Elegí la frase que más se parece al relato de fondo:</p>
 
       <div class="options">
@@ -329,33 +426,29 @@
       </div>
 
       <div class="footer-nav">
-        <button class="link-btn" onclick="goTo(1)">← Volver</button>
+        <button class="link-btn" onclick="goTo(3)">← Volver</button>
       </div>
     </div>
 
-    <!-- PANTALLA 3 -->
-    <div class="screen" id="screen-3">
-      <div class="eyebrow">Paso 3</div>
+    <!-- PASO 5: RECONOCIMIENTO Y PERMISO -->
+    <div class="screen" id="screen-5">
+      <div class="eyebrow">Paso 5</div>
+      <p style="margin-bottom: 6px;"><strong>Este es el relato que sostiene una de tus partes para intentar protegerte:</strong></p>
       <div class="quote-box" id="selected-quote"></div>
-      <p><strong>¿Te suena familiar?</strong> Seguramente no es la primera vez que aparece. No hace falta resolverlo hoy: es una de tus partes tratando de protegerte.</p>
-      <p>Dale permiso de estar un segundo ahí, sin discutirle ni obedecerle.</p>
-
-      <div class="pause-box">
-        Recién ahora, registrá ese punto de tu cuerpo: <strong>¿qué pasa cuando dejás de querer aliviarlo?</strong><br>
-        <span style="font-size:13px; color:#66615d;">(Puede ser un suspiro, que bajen los hombros, que afloje un poquito la mandíbula, o simplemente notar que sigue apretado).</span>
-      </div>
+      <p>Te suena familiar? Seguramente no es la primera vez que aparece.</p>
+      <p>No hace falta resolverlo hoy: dale permiso de estar un segundo ahí, sin discutirle ni obedecerle.</p>
 
       <div class="btn-row">
-        <button class="btn btn-mint" onclick="goTo(4)">Algo se movió / bajó un cambio →</button>
+        <button class="btn btn-mint" onclick="goTo(6)">Siento algún shift, por más sutil que sea →</button>
         <button class="btn btn-soft" onclick="showNoShift()">No siento ningún cambio</button>
       </div>
 
       <div class="footer-nav">
-        <button class="link-btn" onclick="goTo(2)">← Elegir otra frase</button>
+        <button class="link-btn" onclick="goTo(4)">← Elegir otra frase</button>
       </div>
     </div>
 
-    <!-- PANTALLA 3B: SIN CAMBIO (CUIDADO) -->
+    <!-- SALIDA SIN CAMBIO (CUIDADO) -->
     <div class="screen" id="screen-noshift">
       <div class="eyebrow">Salida de cuidado</div>
       <h2 id="noshift-title">Hoy no publiques desde acá.</h2>
@@ -372,10 +465,27 @@
       <button class="btn btn-soft" style="margin-top: 10px;" onclick="goTo(1)">Reiniciar ejercicio</button>
     </div>
 
-    <!-- PANTALLA 4: ALQUIMIA -->
-    <div class="screen" id="screen-4">
-      <div class="eyebrow">Paso 4</div>
-      <h2 id="alchemy-title">Quedate un segundo en esa sensación.</h2>
+    <!-- PASO 6: DARLE AIRE AL SHIFT / VOZ SABIA -->
+    <div class="screen" id="screen-6">
+      <div class="eyebrow">Paso 6</div>
+      <h2>Quedate un segundo en ese alivio.</h2>
+      <div class="pause-box">
+        Recién ahora, registrá ese punto de tu cuerpo: <strong>qué pasa cuando dejás de querer aliviarlo?</strong><br>
+        <span style="font-size:13px; color:#66615d;">(Puede ser un suspiro, que bajen los hombros, que afloje un poquito la mandíbula, o simplemente notar que sigue apretado).</span>
+      </div>
+      <p>Dale un poco más de aire a esa sensación. No la apures: dejá que hable desde un lugar más calmo y más amplio, sin ganas de correr ni de demostrar nada.</p>
+
+      <button class="btn btn-primary" onclick="goTo(7)">Ya estoy acá →</button>
+
+      <div class="footer-nav">
+        <button class="link-btn" onclick="goTo(5)">← Volver</button>
+      </div>
+    </div>
+
+    <!-- PASO 7: ESPEJO Y PROMPT -->
+    <div class="screen" id="screen-7">
+      <div class="eyebrow">Paso 7</div>
+      <h2 id="alchemy-title">Ahora sí, mirá hacia afuera.</h2>
       <p id="alchemy-intro"></p>
       <div class="callout lavender" id="alchemy-mirror"></div>
 
@@ -385,7 +495,7 @@
       <div class="copied-toast" id="toast-alchemy"></div>
 
       <div class="footer-nav">
-        <button class="link-btn" onclick="goTo(3)">← Volver al paso anterior</button>
+        <button class="link-btn" onclick="goTo(6)">← Volver</button>
         <button class="link-btn" onclick="goTo(1)">Reiniciar</button>
       </div>
     </div>
@@ -398,9 +508,9 @@
         noShiftTitle: "Dejá el casillero vacío hoy.",
         noShiftWhat: "<strong>Qué es:</strong> No te falta contenido, te está apretando la exigencia de “hacer la tarea”. Publicar para tachar una casilla sale tibio y repelente.",
         noShiftAction: "<strong>Qué hacer ahora:</strong> Hoy tu trabajo es tolerar la incomodidad de no publicar. Cerrá Instagram y anotá 1 cosa real de tu negocio que SÍ cerraste esta semana.",
-        alchemyTitle: "Quedate un segundo en ese espacio.",
-        alchemyIntro: "Apoyá los hombros, dejá que ese poquito más de aire se asiente en el cuerpo. Desde ahí —sin apuro— pensá en esa mujer que llega a tus espacios sintiendo algo parecido hoy:",
-        mirror: "¿En qué momento de su día ella se siente así de en deuda o exigida por cumplir un estándar que ni siquiera eligió?",
+        alchemyTitle: "Ahora sí, mirá hacia afuera.",
+        alchemyIntro: "Desde esta voz más calma, pensá en esa mujer que llega a tus espacios sintiendo algo parecido hoy:",
+        mirror: "En qué momento de su día ella se siente así de en deuda o exigida por cumplir un estándar que ni siquiera eligió?",
         connector: "No tenés que contestar acá. Pensala un momento en tu cabeza, copiá este prompt, pegalo en tu bot y contale en crudo la escena que te vino:",
         prompt: "Hoy hice una pausa con una presión que me aparecía y sentí cómo bajó un cambio. Ahora quiero usar esa claridad para hablarle de verdad a esa mujer que llega a mis espacios sintiendo algo parecido (pero sin hablar de mí, ni de redes, ni desde la urgencia). Te cuento en crudo la escena suya que me vino a la cabeza para que me la bajes a una pieza simple y filosa:"
       },
@@ -409,9 +519,9 @@
         noShiftTitle: "No publiques para calmar el miedo.",
         noShiftWhat: "<strong>Qué es:</strong> Es una alarma de supervivencia viejísima leyendo el algoritmo como peligro real. Si publicás desde ahí, el texto traspira persecución (<em>chasing</em>).",
         noShiftAction: "<strong>Qué hacer ahora:</strong> Una marca sólida no se borra por 4 días de silencio. Si necesitás sentir movimiento real hoy, mandale 1 mensaje simple y humano a alguien que ya te conoce o te preguntó antes (fuera del feed).",
-        alchemyTitle: "Quedate un segundo en ese espacio.",
-        alchemyIntro: "Apoyá los hombros, dejá que ese poquito más de aire se asiente en el cuerpo. Desde ahí —sin apuro— pensá en esa mujer que llega a tus espacios sintiendo algo parecido hoy:",
-        mirror: "¿Qué hace ella cuando le da miedo quedarse atrás o sentir que no llega en el área que vos acompañás?",
+        alchemyTitle: "Ahora sí, mirá hacia afuera.",
+        alchemyIntro: "Desde esta voz más calma, pensá en esa mujer que llega a tus espacios sintiendo algo parecido hoy:",
+        mirror: "Qué hace ella cuando le da miedo quedarse atrás o sentir que no llega en el área que vos acompañás?",
         connector: "No tenés que contestar acá. Pensala un momento en tu cabeza, copiá este prompt, pegalo en tu bot y contale en crudo la escena que te vino:",
         prompt: "Hoy hice una pausa con una presión que me aparecía y sentí cómo bajó un cambio. Ahora quiero usar esa claridad para hablarle de verdad a esa mujer que llega a mis espacios sintiendo algo parecido (pero sin hablar de mí, ni de redes, ni desde la urgencia). Te cuento en crudo la escena suya que me vino a la cabeza para que me la bajes a una pieza simple y filosa:"
       },
@@ -420,9 +530,9 @@
         noShiftTitle: "Volvé a poner el espejo adentro.",
         noShiftWhat: "<strong>Qué es:</strong> Tu cuerpo está buscando confirmación afuera porque hoy estás desconectada de tu propio eje. Pedirle ese espejo al algoritmo es carísimo y nunca alcanza.",
         noShiftAction: "<strong>Qué hacer ahora:</strong> Cerrá Instagram 2 horas. Anotá en un papel 3 cosas que hoy sí te salen bien o te dan orgullo de tu práctica (sin mostrarlas a nadie). Recién cuando el espejo esté adentro, volvé.",
-        alchemyTitle: "Quedate un segundo en ese espacio.",
-        alchemyIntro: "Apoyá los hombros, dejá que ese poquito más de aire se asiente en el cuerpo. Desde ahí —sin apuro— pensá en esa mujer que llega a tus espacios sintiendo algo parecido hoy:",
-        mirror: "¿Dónde hoy ella busca confirmación afuera porque le cuesta confiar en su propio criterio?",
+        alchemyTitle: "Ahora sí, mirá hacia afuera.",
+        alchemyIntro: "Desde esta voz más calma, pensá en esa mujer que llega a tus espacios sintiendo algo parecido hoy:",
+        mirror: "Dónde hoy ella busca confirmación afuera porque le cuesta confiar en su propio criterio?",
         connector: "No tenés que contestar acá. Pensala un momento en tu cabeza, copiá este prompt, pegalo en tu bot y contale en crudo la escena que te vino:",
         prompt: "Hoy hice una pausa con una presión que me aparecía y sentí cómo bajó un cambio. Ahora quiero usar esa claridad para hablarle de verdad a esa mujer que llega a mis espacios sintiendo algo parecido (pero sin hablar de mí, ni de redes, ni desde la urgencia). Te cuento en crudo la escena suya que me vino a la cabeza para que me la bajes a una pieza simple y filosa:"
       },
@@ -441,7 +551,10 @@
     };
 
     let currentOption = 1;
-    let breathTimer = null;
+    let timer1 = null;
+    let state1 = "idle"; // idle | running | done
+    let timer3 = null;
+    let state3 = "idle"; // idle | running | done
 
     function goTo(step) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -452,13 +565,12 @@
       const target = document.getElementById('screen-' + step);
       if (target) target.classList.add('active');
 
-      if (step === 1) {
-        startBreath();
-      } else {
-        stopBreath();
-      }
+      stopTimers();
 
-      if (step === 4) {
+      if (step === 1) resetCircle1();
+      if (step === 3) resetCircle3();
+
+      if (step === 7) {
         const d = data[currentOption];
         document.getElementById('alchemy-title').innerHTML = d.alchemyTitle;
         document.getElementById('alchemy-intro').innerHTML = d.alchemyIntro;
@@ -469,10 +581,111 @@
       }
     }
 
+    function stopTimers() {
+      if (timer1) clearTimeout(timer1);
+      if (timer3) clearTimeout(timer3);
+    }
+
+    // Círculo Paso 1
+    function resetCircle1() {
+      state1 = "idle";
+      const ring = document.getElementById('breath-ring-1');
+      ring.className = "breath-ring";
+      ring.textContent = "Empezar a respirar";
+      document.getElementById('breath-count-1').textContent = "2 ciclos cortos (inhalá 4s · exhalá 6s)";
+      document.getElementById('repeat-1').classList.remove('show');
+    }
+
+    function handleCircle1() {
+      if (state1 === "idle") startBreath1();
+      else if (state1 === "done") goTo(2);
+    }
+
+    function startBreath1() {
+      stopTimers();
+      state1 = "running";
+      const ring = document.getElementById('breath-ring-1');
+      const count = document.getElementById('breath-count-1');
+      const repeat = document.getElementById('repeat-1');
+      repeat.classList.remove('show');
+      let cycle = 1;
+
+      function runCycle() {
+        if (cycle > 2) {
+          state1 = "done";
+          ring.className = "breath-ring";
+          ring.textContent = "Listo →";
+          count.textContent = "Tocá el círculo para seguir";
+          repeat.classList.add('show');
+          return;
+        }
+        ring.className = "breath-ring inhale";
+        ring.textContent = "Inhalá...";
+        count.textContent = `Respiración ${cycle} de 2`;
+        timer1 = setTimeout(() => {
+          ring.className = "breath-ring exhale";
+          ring.textContent = "Soltá largo...";
+          timer1 = setTimeout(() => {
+            cycle++;
+            runCycle();
+          }, 6000);
+        }, 4000);
+      }
+      runCycle();
+    }
+
+    // Círculo Paso 3
+    function resetCircle3() {
+      state3 = "idle";
+      const ring = document.getElementById('breath-ring-3');
+      ring.className = "breath-ring mint-ring";
+      ring.textContent = "Expandir";
+      document.getElementById('breath-count-3').textContent = "2 respiraciones para abrir espacio";
+      document.getElementById('repeat-3').classList.remove('show');
+    }
+
+    function handleCircle3() {
+      if (state3 === "idle") startBreath3();
+      else if (state3 === "done") goTo(4);
+    }
+
+    function startBreath3() {
+      stopTimers();
+      state3 = "running";
+      const ring = document.getElementById('breath-ring-3');
+      const count = document.getElementById('breath-count-3');
+      const repeat = document.getElementById('repeat-3');
+      repeat.classList.remove('show');
+      let cycle = 1;
+
+      function runCycle() {
+        if (cycle > 2) {
+          state3 = "done";
+          ring.className = "breath-ring mint-ring";
+          ring.textContent = "Listo →";
+          count.textContent = "Tocá el círculo para continuar";
+          repeat.classList.add('show');
+          return;
+        }
+        ring.className = "breath-ring mint-ring inhale";
+        ring.textContent = "Abrí espacio...";
+        count.textContent = `Expansión ${cycle} de 2`;
+        timer3 = setTimeout(() => {
+          ring.className = "breath-ring mint-ring exhale";
+          ring.textContent = "Soltá suave...";
+          timer3 = setTimeout(() => {
+            cycle++;
+            runCycle();
+          }, 6000);
+        }, 4000);
+      }
+      runCycle();
+    }
+
     function selectOption(num) {
       currentOption = num;
       document.getElementById('selected-quote').textContent = data[num].quote;
-      goTo(3);
+      goTo(5);
     }
 
     function showNoShift() {
@@ -501,16 +714,13 @@
       document.body.appendChild(textarea);
       textarea.focus();
       textarea.select();
-      try {
-        document.execCommand('copy');
-      } catch (e) {}
+      try { document.execCommand('copy'); } catch (e) {}
       document.body.removeChild(textarea);
     }
 
     function copyText(elId, toastId) {
       const text = document.getElementById(elId).textContent;
       const toast = document.getElementById(toastId);
-
       const showOk = () => {
         toast.textContent = "✓ Copiado. Pegalo en tu bot y contale en crudo.";
         setTimeout(() => { toast.textContent = ""; }, 3500);
@@ -526,42 +736,6 @@
         showOk();
       }
     }
-
-    function startBreath() {
-      stopBreath();
-      const ring = document.getElementById('breath-ring');
-      const count = document.getElementById('breath-count');
-      let cycle = 1;
-
-      function runCycle() {
-        if (cycle > 3) {
-          ring.className = "breath-ring";
-          ring.textContent = "Listo";
-          count.textContent = "Ya podés pasar al siguiente paso cuando quieras.";
-          return;
-        }
-        ring.className = "breath-ring inhale";
-        ring.textContent = "Inhalá...";
-        count.textContent = `Respiración ${cycle} de 3 · Hacé espacio`;
-
-        breathTimer = setTimeout(() => {
-          ring.className = "breath-ring exhale";
-          ring.textContent = "Soltá largo...";
-          breathTimer = setTimeout(() => {
-            cycle++;
-            runCycle();
-          }, 6000);
-        }, 4000);
-      }
-
-      runCycle();
-    }
-
-    function stopBreath() {
-      if (breathTimer) clearTimeout(breathTimer);
-    }
-
-    startBreath();
   </script>
 </body>
 </html>
