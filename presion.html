@@ -17,7 +17,6 @@
       --peach: #ffdcc8;
       --pink: #ffd6e7;
       --yellow: #fff1b8;
-      --accent: #1b1918;
       --radius: 20px;
     }
 
@@ -60,18 +59,10 @@
       transition: background 0.35s ease;
     }
 
-    .dot.active {
-      background: var(--ink);
-    }
+    .dot.active { background: var(--ink); }
 
-    .screen {
-      display: none;
-      animation: fadeUp 0.35s ease;
-    }
-
-    .screen.active {
-      display: block;
-    }
+    .screen { display: none; animation: fadeUp 0.35s ease; }
+    .screen.active { display: block; }
 
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(8px); }
@@ -106,7 +97,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin: 22px 0 20px;
+      margin: 22px 0 14px;
       min-height: 185px;
     }
 
@@ -123,7 +114,6 @@
       color: var(--ink);
       text-align: center;
       padding: 12px;
-      transition: transform 4s ease-in-out, box-shadow 4s ease-in-out;
       box-shadow: 0 0 0 0 rgba(228, 217, 255, 0.7);
     }
 
@@ -146,6 +136,24 @@
       font-weight: 500;
     }
 
+    .repeat-btn {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      margin-top: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .repeat-btn:hover {
+      background: #f5f0ea;
+      color: var(--ink);
+    }
+
     /* Botones */
     .btn {
       width: 100%;
@@ -159,27 +167,11 @@
     }
 
     .btn:active { transform: scale(0.985); }
-
-    .btn-primary {
-      background: var(--ink);
-      color: #ffffff;
-    }
-
+    .btn-primary { background: var(--ink); color: #ffffff; }
     .btn-primary:hover { opacity: 0.92; }
-
-    .btn-soft {
-      background: #f5f0ea;
-      color: var(--ink);
-      margin-top: 8px;
-    }
-
+    .btn-soft { background: #f5f0ea; color: var(--ink); margin-top: 8px; }
     .btn-soft:hover { background: #ece4db; }
-
-    .btn-mint {
-      background: var(--mint);
-      color: var(--mint-dark);
-    }
-
+    .btn-mint { background: var(--mint); color: var(--mint-dark); }
     .btn-mint:hover { opacity: 0.9; }
 
     .btn-row {
@@ -207,12 +199,7 @@
       font-weight: 500;
       color: var(--ink);
       cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease, transform 0.12s ease;
-    }
-
-    .opt-btn:hover {
-      background: #f7f1ea;
-      border-color: #d4c8bc;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
     .opt-btn:nth-child(1):hover { background: var(--pink); border-color: #f3b5ce; }
@@ -226,24 +213,39 @@
       border: 1px dashed #d8cdc0;
       border-radius: 16px;
       padding: 16px 18px;
-      margin: 14px 0 18px;
+      margin: 12px 0 14px;
       text-align: center;
       font-size: 15px;
       font-weight: 600;
       color: var(--ink);
     }
 
+    .pause-box {
+      background: #f8f6f3;
+      border-left: 3px solid var(--ink);
+      border-radius: 0 12px 12px 0;
+      padding: 12px 14px;
+      margin: 16px 0 12px;
+      font-size: 14px;
+      color: #3d3936;
+    }
+
     .callout {
       border-radius: 16px;
       padding: 16px;
-      margin: 14px 0 16px;
+      margin: 12px 0 14px;
       font-size: 14px;
     }
 
-    .callout.yellow { background: var(--yellow); }
     .callout.mint { background: var(--mint); color: var(--mint-dark); }
     .callout.pink { background: var(--pink); }
     .callout.lavender { background: var(--lavender); }
+
+    .connector {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 14px 0 6px;
+    }
 
     .prompt-box {
       background: #1b1918;
@@ -252,8 +254,9 @@
       padding: 14px 16px;
       font-size: 13px;
       line-height: 1.5;
-      margin: 12px 0 14px;
+      margin: 8px 0 14px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      user-select: all;
     }
 
     .copied-toast {
@@ -298,14 +301,15 @@
 
     <!-- PANTALLA 1 -->
     <div class="screen active" id="screen-1">
-      <div class="eyebrow">Paso 1 · Volumen con borde</div>
+      <div class="eyebrow">Paso 1</div>
       <h2>Antes de hacer nada, dale lugar.</h2>
-      <p>Apoyá bien los dos pies en el piso y soltá el aire con una exhalación larga. No busques calmar la presión ni sacártela de encima: solo ubicá en qué punto exacto de tu cuerpo está (¿garganta? ¿pecho? ¿mandíbula? ¿manos?).</p>
+      <p>Apoyá bien los dos pies en el piso y soltá el aire con una exhalación larga. No busques calmar la presión ni sacártela de encima: solo ubicá en qué punto exacto de tu cuerpo está (garganta? pecho? mandíbula? manos?).</p>
       <p>Imaginá que con cada inhalación hacés un poco más de espacio en esa parte para que la presión lo habite.</p>
 
       <div class="breath-wrap">
         <div class="breath-ring" id="breath-ring">Listo para respirar</div>
         <div class="breath-count" id="breath-count">3 ciclos cortos (inhalá 4s · exhalá 6s)</div>
+        <button class="repeat-btn" onclick="startBreath()">↺ Repetir respiraciones</button>
       </div>
 
       <button class="btn btn-primary" onclick="goTo(2)">Ya lo ubiqué →</button>
@@ -313,9 +317,9 @@
 
     <!-- PANTALLA 2 -->
     <div class="screen" id="screen-2">
-      <div class="eyebrow">Paso 2 · La voz del relato</div>
+      <div class="eyebrow">Paso 2</div>
       <h2>Si ese punto de tu cuerpo tuviera voz, ¿qué diría hoy?</h2>
-      <p>Elegí la frase que más se parezca a lo que está corriendo en segundo plano:</p>
+      <p>Elegí la frase que más se parece al relato de fondo:</p>
 
       <div class="options">
         <button class="opt-btn" onclick="selectOption(1)">“Siento que no cumplí, estoy en falta o no hice la tarea”</button>
@@ -331,12 +335,15 @@
 
     <!-- PANTALLA 3 -->
     <div class="screen" id="screen-3">
-      <div class="eyebrow">Paso 3 · Pausa de Focusing</div>
-      <p style="margin-bottom: 4px;">Una de tus partes hoy está usando este relato para protegerte:</p>
+      <div class="eyebrow">Paso 3</div>
       <div class="quote-box" id="selected-quote"></div>
+      <p><strong>¿Te suena familiar?</strong> Seguramente no es la primera vez que aparece. No hace falta resolverlo hoy: es una de tus partes tratando de protegerte.</p>
+      <p>Dale permiso de estar un segundo ahí, sin discutirle ni obedecerle.</p>
 
-      <p>Dejá que esa frase descanse ahí un segundo sin discutirle ni obedecerle.</p>
-      <p><strong>¿Qué pasa en ese punto de tu cuerpo cuando dejás de querer aliviarlo?</strong> (Puede ser un suspiro, que bajen los hombros, que afloje un poquito la mandíbula, o simplemente notar que sigue muy apretado).</p>
+      <div class="pause-box">
+        Recién ahora, registrá ese punto de tu cuerpo: <strong>¿qué pasa cuando dejás de querer aliviarlo?</strong><br>
+        <span style="font-size:13px; color:#66615d;">(Puede ser un suspiro, que bajen los hombros, que afloje un poquito la mandíbula, o simplemente notar que sigue apretado).</span>
+      </div>
 
       <div class="btn-row">
         <button class="btn btn-mint" onclick="goTo(4)">Algo se movió / bajó un cambio →</button>
@@ -350,12 +357,13 @@
 
     <!-- PANTALLA 3B: SIN CAMBIO (CUIDADO) -->
     <div class="screen" id="screen-noshift">
-      <div class="eyebrow">Salida de cuidado · Permiso real</div>
+      <div class="eyebrow">Salida de cuidado</div>
       <h2 id="noshift-title">Hoy no publiques desde acá.</h2>
       <div class="callout pink" id="noshift-what"></div>
       <div class="callout mint" id="noshift-action"></div>
 
       <div id="noshift-prompt-wrap" style="display:none;">
+        <p class="connector">Copiá este prompt, pegalo en tu bot y mandale tu idea o crudo tal cual está:</p>
         <div class="prompt-box" id="noshift-prompt"></div>
         <button class="btn btn-primary" onclick="copyText('noshift-prompt', 'toast-noshift')">Copiar prompt de recorte rápido</button>
         <div class="copied-toast" id="toast-noshift"></div>
@@ -366,11 +374,12 @@
 
     <!-- PANTALLA 4: ALQUIMIA -->
     <div class="screen" id="screen-4">
-      <div class="eyebrow">Paso 4 · Alquimia desde la voz sabia</div>
-      <h2 id="alchemy-title">Usá esa exactitud como antena.</h2>
+      <div class="eyebrow">Paso 4</div>
+      <h2 id="alchemy-title">Quedate un segundo en esa sensación.</h2>
       <p id="alchemy-intro"></p>
       <div class="callout lavender" id="alchemy-mirror"></div>
 
+      <p class="connector" id="alchemy-connector"></p>
       <div class="prompt-box" id="alchemy-prompt"></div>
       <button class="btn btn-primary" onclick="copyText('alchemy-prompt', 'toast-alchemy')">Copiar prompt para mi bot</button>
       <div class="copied-toast" id="toast-alchemy"></div>
@@ -389,9 +398,10 @@
         noShiftTitle: "Dejá el casillero vacío hoy.",
         noShiftWhat: "<strong>Qué es:</strong> No te falta contenido, te está apretando la exigencia de “hacer la tarea”. Publicar para tachar una casilla sale tibio y repelente.",
         noShiftAction: "<strong>Qué hacer ahora:</strong> Hoy tu trabajo es tolerar la incomodidad de no publicar. Cerrá Instagram y anotá 1 cosa real de tu negocio que SÍ cerraste esta semana.",
-        alchemyTitle: "Volvé a mirar esa presión, pero como antena.",
-        alchemyIntro: "Desde este lugar un poquito más amplio, pensá en esa mujer que llega a tus espacios sintiendo algo parecido hoy:",
+        alchemyTitle: "Quedate un segundo en ese espacio.",
+        alchemyIntro: "Apoyá los hombros, dejá que ese poquito más de aire se asiente en el cuerpo. Desde ahí —sin apuro— pensá en esa mujer que llega a tus espacios sintiendo algo parecido hoy:",
         mirror: "¿En qué momento de su día ella se siente así de en deuda o exigida por cumplir un estándar que ni siquiera eligió?",
+        connector: "No tenés que contestar acá. Pensala un momento en tu cabeza, copiá este prompt, pegalo en tu bot y contale en crudo la escena que te vino:",
         prompt: "Hoy hice una pausa con una presión que me aparecía y sentí cómo bajó un cambio. Ahora quiero usar esa claridad para hablarle de verdad a esa mujer que llega a mis espacios sintiendo algo parecido (pero sin hablar de mí, ni de redes, ni desde la urgencia). Te cuento en crudo la escena suya que me vino a la cabeza para que me la bajes a una pieza simple y filosa:"
       },
       2: {
@@ -399,9 +409,10 @@
         noShiftTitle: "No publiques para calmar el miedo.",
         noShiftWhat: "<strong>Qué es:</strong> Es una alarma de supervivencia viejísima leyendo el algoritmo como peligro real. Si publicás desde ahí, el texto traspira persecución (<em>chasing</em>).",
         noShiftAction: "<strong>Qué hacer ahora:</strong> Una marca sólida no se borra por 4 días de silencio. Si necesitás sentir movimiento real hoy, mandale 1 mensaje simple y humano a alguien que ya te conoce o te preguntó antes (fuera del feed).",
-        alchemyTitle: "Volvé a mirar esa presión, pero como antena.",
-        alchemyIntro: "Desde este lugar un poquito más amplio, pensá en esa mujer que llega a tus espacios sintiendo algo parecido hoy:",
+        alchemyTitle: "Quedate un segundo en ese espacio.",
+        alchemyIntro: "Apoyá los hombros, dejá que ese poquito más de aire se asiente en el cuerpo. Desde ahí —sin apuro— pensá en esa mujer que llega a tus espacios sintiendo algo parecido hoy:",
         mirror: "¿Qué hace ella cuando le da miedo quedarse atrás o sentir que no llega en el área que vos acompañás?",
+        connector: "No tenés que contestar acá. Pensala un momento en tu cabeza, copiá este prompt, pegalo en tu bot y contale en crudo la escena que te vino:",
         prompt: "Hoy hice una pausa con una presión que me aparecía y sentí cómo bajó un cambio. Ahora quiero usar esa claridad para hablarle de verdad a esa mujer que llega a mis espacios sintiendo algo parecido (pero sin hablar de mí, ni de redes, ni desde la urgencia). Te cuento en crudo la escena suya que me vino a la cabeza para que me la bajes a una pieza simple y filosa:"
       },
       3: {
@@ -409,9 +420,10 @@
         noShiftTitle: "Volvé a poner el espejo adentro.",
         noShiftWhat: "<strong>Qué es:</strong> Tu cuerpo está buscando confirmación afuera porque hoy estás desconectada de tu propio eje. Pedirle ese espejo al algoritmo es carísimo y nunca alcanza.",
         noShiftAction: "<strong>Qué hacer ahora:</strong> Cerrá Instagram 2 horas. Anotá en un papel 3 cosas que hoy sí te salen bien o te dan orgullo de tu práctica (sin mostrarlas a nadie). Recién cuando el espejo esté adentro, volvé.",
-        alchemyTitle: "Volvé a mirar esa presión, pero como antena.",
-        alchemyIntro: "Desde este lugar un poquito más amplio, pensá en esa mujer que llega a tus espacios sintiendo algo parecido hoy:",
+        alchemyTitle: "Quedate un segundo en ese espacio.",
+        alchemyIntro: "Apoyá los hombros, dejá que ese poquito más de aire se asiente en el cuerpo. Desde ahí —sin apuro— pensá en esa mujer que llega a tus espacios sintiendo algo parecido hoy:",
         mirror: "¿Dónde hoy ella busca confirmación afuera porque le cuesta confiar en su propio criterio?",
+        connector: "No tenés que contestar acá. Pensala un momento en tu cabeza, copiá este prompt, pegalo en tu bot y contale en crudo la escena que te vino:",
         prompt: "Hoy hice una pausa con una presión que me aparecía y sentí cómo bajó un cambio. Ahora quiero usar esa claridad para hablarle de verdad a esa mujer que llega a mis espacios sintiendo algo parecido (pero sin hablar de mí, ni de redes, ni desde la urgencia). Te cuento en crudo la escena suya que me vino a la cabeza para que me la bajes a una pieza simple y filosa:"
       },
       4: {
@@ -421,7 +433,8 @@
         noShiftAction: "<strong>Qué hacer ahora:</strong> Bajá el estándar visual al mínimo hoy: una placa de texto plano o una foto cualquiera de tu galería con un texto encima.",
         alchemyTitle: "Zero diseño hoy.",
         alchemyIntro: "No necesitás abrir Canva ni editar nada. Elegí 1 sola foto de tu galería (tu escritorio, un café, algo de tu día) y convertí una de tus ideas en un <strong>Reel de 7 segundos con texto encima</strong> o 2 historias simples.",
-        mirror: "Copiá este prompt, pegalo en tu bot y tirale tu idea en crudo tal cual está:",
+        mirror: "Copiá el prompt de abajo, pegalo en tu bot y tirale tu idea en crudo tal cual está:",
+        connector: "Solo tocá copiar y mandale tu audio o texto desordenado:",
         prompt: "Tengo una idea / crudo guardado y cero ganas de diseñar en Canva o editar. Te lo pego abajo tal cual está: recortámelo para subirlo hoy mismo en formato texto plano (para un Reel de 7 segundos sobre una foto de mi galería o 2 historias simples), sin perder mi voz ni agregar relleno.",
         isExec: true
       }
@@ -450,6 +463,7 @@
         document.getElementById('alchemy-title').innerHTML = d.alchemyTitle;
         document.getElementById('alchemy-intro').innerHTML = d.alchemyIntro;
         document.getElementById('alchemy-mirror').innerHTML = d.mirror;
+        document.getElementById('alchemy-connector').innerHTML = d.connector;
         document.getElementById('alchemy-prompt').textContent = d.prompt;
         document.getElementById('toast-alchemy').textContent = "";
       }
@@ -479,13 +493,38 @@
       }
     }
 
+    function fallbackCopy(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {}
+      document.body.removeChild(textarea);
+    }
+
     function copyText(elId, toastId) {
       const text = document.getElementById(elId).textContent;
-      navigator.clipboard.writeText(text).then(() => {
-        const toast = document.getElementById(toastId);
+      const toast = document.getElementById(toastId);
+
+      const showOk = () => {
         toast.textContent = "✓ Copiado. Pegalo en tu bot y contale en crudo.";
         setTimeout(() => { toast.textContent = ""; }, 3500);
-      });
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showOk).catch(() => {
+          fallbackCopy(text);
+          showOk();
+        });
+      } else {
+        fallbackCopy(text);
+        showOk();
+      }
     }
 
     function startBreath() {
