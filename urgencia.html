@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+html_content = """<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pulso · Apagador de Urgencia</title>
+  <title>Pulso · Urgencia económica</title>
   <style>
     :root {
       --bg: #faf7f2;
@@ -46,7 +46,7 @@
 
     .progress {
       display: flex;
-      gap: 4px;
+      gap: 6px;
       margin-bottom: 22px;
     }
 
@@ -121,10 +121,6 @@
 
     .breath-ring:hover { transform: scale(1.03); }
 
-    .breath-ring.mint-ring {
-      background: radial-gradient(circle at 30% 30%, var(--mint), var(--lavender));
-    }
-
     .breath-ring.inhale {
       transform: scale(1.3);
       transition: transform 4s cubic-bezier(0.37, 0, 0.63, 1), box-shadow 4s ease;
@@ -165,51 +161,6 @@
     .repeat-btn.show { display: inline-block; }
     .repeat-btn:hover { background: #f5f0ea; color: var(--ink); }
 
-    /* Escaneo corporal minimalista (Paso 2) */
-    .scan-box {
-      position: relative;
-      background: #faf7f4;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px 20px;
-      margin: 16px 0 18px;
-      overflow: hidden;
-    }
-
-    .scan-line {
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 28px;
-      background: linear-gradient(180deg, rgba(228,217,255,0) 0%, rgba(228,217,255,0.55) 50%, rgba(201,242,227,0) 100%);
-      top: -30px;
-      animation: bodyScan 5.5s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes bodyScan {
-      0% { top: -30px; }
-      50% { top: calc(100% - 10px); }
-      100% { top: -30px; }
-    }
-
-    .scan-zones {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      text-align: center;
-    }
-
-    .zone {
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--muted);
-      padding: 6px 10px;
-      border-radius: 99px;
-    }
-
     /* Botones */
     .btn {
       width: 100%;
@@ -227,47 +178,6 @@
     .btn-primary:hover { opacity: 0.92; }
     .btn-soft { background: #f5f0ea; color: var(--ink); margin-top: 8px; }
     .btn-soft:hover { background: #ece4db; }
-    .btn-mint { background: var(--mint); color: var(--mint-dark); }
-    .btn-mint:hover { opacity: 0.9; }
-
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    /* Tabs del Paso 8 */
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: #f5f0ea;
-      padding: 5px;
-      border-radius: 14px;
-      margin: 14px 0 18px;
-    }
-
-    .tab-btn {
-      border: none;
-      background: transparent;
-      padding: 10px 8px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn.active {
-      background: #ffffff;
-      color: var(--ink);
-      box-shadow: 0 2px 8px rgba(27,25,24,0.06);
-    }
-
-    .tab-panel { display: none; animation: fadeUp 0.25s ease; }
-    .tab-panel.active { display: block; }
 
     /* Opciones */
     .options {
@@ -295,7 +205,7 @@
     .opt-btn:nth-child(3):hover { background: var(--peach); border-color: #f5be9f; }
     .opt-btn:nth-child(4):hover { background: var(--mint); border-color: #9de2c8; }
 
-    /* Mini-auditoría interactiva Opción 2 */
+    /* Mini-auditoría interactiva */
     .audit-options {
       display: flex;
       flex-direction: column;
@@ -308,7 +218,7 @@
       background: #ffffff;
       border: 1.5px solid var(--border);
       border-radius: 14px;
-      padding: 11px 14px;
+      padding: 12px 14px;
       font-size: 13.5px;
       font-weight: 500;
       color: var(--ink);
@@ -332,28 +242,6 @@
 
     .audit-result.show { display: block; }
 
-    .quote-box {
-      background: #faf5ef;
-      border: 1px dashed #d8cdc0;
-      border-radius: 16px;
-      padding: 16px 18px;
-      margin: 10px 0 16px;
-      text-align: center;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .pause-box {
-      background: #f8f6f3;
-      border-left: 3px solid var(--ink);
-      border-radius: 0 12px 12px 0;
-      padding: 14px 16px;
-      margin: 14px 0 16px;
-      font-size: 14.5px;
-      color: #3d3936;
-    }
-
     .callout {
       border-radius: 16px;
       padding: 15px 16px;
@@ -364,7 +252,6 @@
     .callout.mint { background: var(--mint); color: var(--mint-dark); }
     .callout.pink { background: var(--pink); }
     .callout.lavender { background: var(--lavender); }
-    .callout.peach { background: var(--peach); }
 
     .connector {
       font-size: 13.5px;
@@ -423,17 +310,14 @@
       <div class="dot" id="dot-2"></div>
       <div class="dot" id="dot-3"></div>
       <div class="dot" id="dot-4"></div>
-      <div class="dot" id="dot-5"></div>
-      <div class="dot" id="dot-6"></div>
-      <div class="dot" id="dot-7"></div>
-      <div class="dot" id="dot-8"></div>
     </div>
 
-    <!-- PASO 1: SOLO RESPIRAR -->
+    <!-- PASO 1: FRENO FISIOLÓGICO (VALIDACIÓN REAL) -->
     <div class="screen active" id="screen-1">
       <div class="eyebrow">Paso 1</div>
-      <h2>Antes de salir a vender nada, respirá.</h2>
-      <p>Apoyá bien los dos pies en el piso. No busques resolver la plata en estos 20 segundos: solo soltá el aire largo dos veces.</p>
+      <h2>Tu cuerpo no está exagerando.</h2>
+      <p>Si necesitás plata, tu sistema nervioso está respondiendo a una necesidad material real. No vamos a pensar positivo ni a fingir que no pasa nada.</p>
+      <p>Primero bajá un cambio dos respiraciones para que el pánico no te haga bajar precios ni sonar desesperada:</p>
 
       <div class="breath-wrap">
         <button class="breath-ring" id="breath-ring-1" onclick="handleCircle1()">Empezar a respirar</button>
@@ -442,152 +326,50 @@
       </div>
     </div>
 
-    <!-- PASO 2: ESCANEO CORPORAL MINIMALISTA -->
+    <!-- PASO 2: SEPARAR EL HECHO DE LA HISTORIA -->
     <div class="screen" id="screen-2">
       <div class="eyebrow">Paso 2</div>
-      <h2>Escaneá en silencio.</h2>
-      <p>Sin apuro, recorré tu cuerpo de arriba hacia abajo y fijate en qué punto exacto se siente la urgencia hoy.</p>
+      <h2>Qué es lo que está pasando hoy de verdad?</h2>
+      <p>Elegí la opción que más se acerca a lo que necesitás destrabar ahora:</p>
 
-      <div class="scan-box">
-        <div class="scan-line"></div>
-        <div class="scan-zones">
-          <div class="zone">Mandíbula / cara</div>
-          <div class="zone">Garganta</div>
-          <div class="zone">Pecho / hombros</div>
-          <div class="zone">Panza / estómago</div>
-          <div class="zone">Manos</div>
-        </div>
+      <div class="options">
+        <button class="opt-btn" onclick="selectOption(1)">“Necesito generar plata ya y no veo de dónde va a salir”</button>
+        <button class="opt-btn" onclick="selectOption(2)">“Llevo días sin consultas y siento que mi negocio no funciona”</button>
+        <button class="opt-btn" onclick="selectOption(3)">“Siento que si no vendo, mi oferta fracasó”</button>
+        <button class="opt-btn" onclick="selectOption(4)">“Me cuesta ofrecer claro sin sentir que molesto o parezco desesperada”</button>
       </div>
-
-      <button class="btn btn-primary" onclick="goTo(3)">Ya la ubiqué →</button>
 
       <div class="footer-nav">
         <button class="link-btn" onclick="goTo(1)">← Volver</button>
       </div>
     </div>
 
-    <!-- PASO 3: EXPANDIR ESE PUNTO -->
+    <!-- PASO 3: HERRAMIENTA TÁCTICA DIRECTA -->
     <div class="screen" id="screen-3">
       <div class="eyebrow">Paso 3</div>
-      <h2>Hacele lugar a ese punto.</h2>
-      <p>Con la atención puesta en ese lugar exacto, imaginá que con cada inhalación se hace un poquito más de espacio alrededor de la urgencia.</p>
+      <h2 id="tactical-title"></h2>
+      <div class="callout pink" id="tactical-what"></div>
+      <div id="tactical-body"></div>
 
-      <div class="breath-wrap">
-        <button class="breath-ring mint-ring" id="breath-ring-3" onclick="handleCircle3()">Expandir</button>
-        <div class="breath-count" id="breath-count-3">2 respiraciones para abrir espacio</div>
-        <button class="repeat-btn" id="repeat-3" onclick="startBreath3()">↺ Repetir expansión</button>
-      </div>
+      <button class="btn btn-soft" style="margin-top: 14px;" onclick="goTo(4)">Ya tengo mi acción · Ver plus opcional →</button>
 
       <div class="footer-nav">
-        <button class="link-btn" onclick="goTo(2)">← Volver</button>
+        <button class="link-btn" onclick="goTo(2)">← Elegir otra opción</button>
       </div>
     </div>
 
-    <!-- PASO 4: LA VOZ DEL RELATO -->
+    <!-- PASO 4: CIERRE OPCIONAL (SOLO SI QUIERE SUMAR UN POST) -->
     <div class="screen" id="screen-4">
-      <div class="eyebrow">Paso 4</div>
-      <h2>Si ese punto de tu cuerpo tuviera voz, qué diría hoy?</h2>
-      <p>Elegí la frase que más se parece al relato de fondo:</p>
+      <div class="eyebrow">Paso 4 · Opcional</div>
+      <h2>Si hoy te queda resto para crear contenido.</h2>
+      <p>Con la acción concreta ya resuelta, no hace falta forzar un post. Pero si querés transformar esa lucidez en una pieza directa (sin hablar de tu urgencia ni rogar), llevate este prompt:</p>
 
-      <div class="options">
-        <button class="opt-btn" onclick="selectOption(1)">“No llego / necesito plata ya y no veo de dónde va a salir”</button>
-        <button class="opt-btn" onclick="selectOption(2)">“Llevo días sin consultas y siento que mi negocio no está funcionando”</button>
-        <button class="opt-btn" onclick="selectOption(3)">“Siento que si no vendo, mi oferta fracasó”</button>
-        <button class="opt-btn" onclick="selectOption(4)">“Me cuesta salir a vender sin sentir que molesto o que parezco desesperada”</button>
-      </div>
+      <div class="prompt-box" id="optional-prompt"></div>
+      <button class="btn btn-primary" onclick="copyText('optional-prompt', 'toast-opt')">Copiar prompt para mi bot</button>
+      <div class="copied-toast" id="toast-opt"></div>
 
       <div class="footer-nav">
-        <button class="link-btn" onclick="goTo(3)">← Volver</button>
-      </div>
-    </div>
-
-    <!-- PASO 5: RECONOCIMIENTO Y PERMISO -->
-    <div class="screen" id="screen-5">
-      <div class="eyebrow">Paso 5</div>
-      <p style="margin-bottom: 6px;"><strong>Este es el relato que sostiene una de tus partes para intentar protegerte:</strong></p>
-      <div class="quote-box" id="selected-quote"></div>
-      <p>Te suena familiar? Seguramente no es la primera vez que aparece.</p>
-      <p>No hace falta resolverlo hoy: dale permiso de estar un segundo ahí, sin discutirle ni obedecerle.</p>
-
-      <div class="btn-row">
-        <button class="btn btn-mint" onclick="goTo(6)">Siento algún cambio, por más sutil que sea →</button>
-        <button class="btn btn-soft" onclick="showNoShift()">No siento ningún cambio</button>
-      </div>
-
-      <div class="footer-nav">
-        <button class="link-btn" onclick="goTo(4)">← Elegir otra frase</button>
-      </div>
-    </div>
-
-    <!-- SALIDA SIN CAMBIO (CUIDADO / ACCIÓN DIRECTA) -->
-    <div class="screen" id="screen-noshift">
-      <div class="eyebrow">Salida de cuidado · Acción directa</div>
-      <h2 id="noshift-title">Hoy no publiques desde el miedo.</h2>
-      <div class="callout pink" id="noshift-what"></div>
-      <div id="noshift-tactical"></div>
-
-      <div class="footer-nav">
-        <button class="link-btn" onclick="goTo(5)">← Volver</button>
-        <button class="link-btn" onclick="goTo(1)">Reiniciar ejercicio</button>
-      </div>
-    </div>
-
-    <!-- PASO 6: DARLE AIRE AL CAMBIO / VOZ SABIA -->
-    <div class="screen" id="screen-6">
-      <div class="eyebrow">Paso 6</div>
-      <h2>Quedate un segundo en ese alivio.</h2>
-      <div class="pause-box">
-        Recién ahora, registrá ese punto de tu cuerpo: <strong>qué pasa cuando dejás de querer aliviarlo?</strong><br>
-        <span style="font-size:13px; color:#66615d;">(Puede ser un suspiro, que bajen los hombros, que afloje un poquito la mandíbula, o simplemente notar que sigue apretado).</span>
-      </div>
-      <p>Dale un poco más de aire a esa sensación. No la apures: dejá que hable desde un lugar más calmo y más amplio, sin ganas de correr ni de demostrar nada.</p>
-
-      <button class="btn btn-primary" onclick="goTo(7)">Ya estoy acá →</button>
-
-      <div class="footer-nav">
-        <button class="link-btn" onclick="goTo(5)">← Volver</button>
-      </div>
-    </div>
-
-    <!-- PASO 7: ESPEJO SOMÁTICO -->
-    <div class="screen" id="screen-7">
-      <div class="eyebrow">Paso 7</div>
-      <h2>Ahora sí, mirá hacia afuera.</h2>
-      <p>Con ese registro todavía presente en tu cuerpo, imaginate un espejo enfrente tuyo. Del otro lado está esa mujer que llega a tus espacios sintiendo en su propio cuerpo algo muy parecido a lo que acabás de sentir vos:</p>
-      <div class="callout lavender" id="mirror-question"></div>
-      <p style="font-size:13.5px; color:#66615d;">No hace falta que lo escribas acá. Solo mirala un segundo ahí enfrente y dejá que aparezca la escena.</p>
-
-      <button class="btn btn-primary" onclick="goTo(8)">Ya me vino una escena →</button>
-
-      <div class="footer-nav">
-        <button class="link-btn" onclick="goTo(6)">← Volver</button>
-      </div>
-    </div>
-
-    <!-- PASO 8: SALIDA COMBINADA (PIEZA + ACCIÓN DIRECTA) -->
-    <div class="screen" id="screen-8">
-      <div class="eyebrow">Paso 8</div>
-      <h2>Elegí cómo querés mover la aguja hoy.</h2>
-      <p>Recordá que esa urgencia solo estaba ahí para acercarte a la gente a la que viniste a contribuir. Podés ir por cualquiera de estos dos caminos (o los dos):</p>
-
-      <div class="tabs">
-        <button class="tab-btn active" id="tab-btn-content" onclick="switchTab('content')">Crear una pieza desde acá</button>
-        <button class="tab-btn" id="tab-btn-action" onclick="switchTab('action')">Acción directa de hoy</button>
-      </div>
-
-      <div class="tab-panel active" id="tab-content">
-        <p class="connector" style="margin-top:0;">Si ya te vino una escena, llevate este prompt a tu bot y contásela en crudo:</p>
-        <div class="prompt-box" id="alchemy-prompt"></div>
-        <button class="btn btn-primary" onclick="copyText('alchemy-prompt', 'toast-alchemy')">Copiar prompt para mi bot</button>
-        <div class="copied-toast" id="toast-alchemy"></div>
-      </div>
-
-      <div class="tab-panel" id="tab-action">
-        <div id="step8-tactical"></div>
-      </div>
-
-      <div class="footer-nav">
-        <button class="link-btn" onclick="goTo(7)">← Volver</button>
+        <button class="link-btn" onclick="goTo(3)">← Volver a la acción</button>
         <button class="link-btn" onclick="goTo(1)">Reiniciar</button>
       </div>
     </div>
@@ -596,91 +378,83 @@
   <script>
     const data = {
       1: {
-        quote: "“No llego / necesito plata ya y no veo de dónde va a salir”",
-        noShiftTitle: "Cerrá redes. La plata rápida está en el 1 a 1.",
-        noShiftWhat: "<strong>Qué es:</strong> Cuando el cuerpo lee amenaza de plata, el feed de Instagram es el peor lugar para resolverlo (es lento y te hace sonar desesperada). La plata rápida casi siempre está en tu círculo tibio.",
-        mirror: "En qué momento de su día ella siente que no llega o que todo depende de ella para sostenerse, en el área que vos acompañás?",
-        prompt: "Hoy hice una pausa con una urgencia económica que me aparecía y sentí cómo bajó un cambio. Ahora quiero usar esa claridad para hablarle de verdad a esa mujer que llega a mis espacios sintiendo algo parecido (pero sin hablar de mí, ni de plata mía, ni desde la urgencia). Te cuento en crudo la escena suya que me vino a la cabeza para que me la bajes a una pieza simple y filosa:",
-        tacticalType: "msg"
+        title: "Cerrá redes. La plata rápida está en el 1 a 1.",
+        what: "<strong>Por qué:</strong> Cuando el cuerpo lee amenaza de plata, el feed de Instagram es el peor lugar para resolverlo (es lento y te hace sonar desesperada). La plata rápida casi siempre está en tu círculo tibio.",
+        prompt: "Hoy separé mi urgencia económica real de la ansiedad y ya tomé una acción concreta en el 1 a 1. Ahora, con la cabeza más fría, quiero crear una sola pieza de contenido que le hable directo a esa mujer que está necesitando resolver el problema que yo acompaño (sin hablar de mi situación ni sonar desesperada). Ayudame a bajarlo a un texto corto y filoso:"
       },
       2: {
-        quote: "“Llevo días sin consultas y siento que mi negocio no está funcionando”",
-        noShiftTitle: "Revisá en qué parte se frenó antes de cambiar nada.",
-        noShiftWhat: "<strong>Qué es:</strong> Estás sacando una conclusión enorme con un silencio corto. Antes de salir a vender desde el miedo o bajar precios, necesitás saber en qué parte exacta se frenó el embudo.",
-        mirror: "Qué hace ella cuando los resultados se frenan y su cabeza empieza a decirle que todo lo que construyó dejó de funcionar?",
-        prompt: "Hoy hice una pausa con una urgencia económica que me aparecía y sentí cómo bajó un cambio. Ahora quiero usar esa claridad para hablarle de verdad a esa mujer que llega a mis espacios sintiendo algo parecido (pero sin hablar de mí, ni de ventas mías, ni desde la urgencia). Te cuento en crudo la escena suya que me vino a la cabeza para que me la bajes a una pieza simple y filosa:",
-        tacticalType: "audit"
+        title: "Revisá en qué parte se frenó antes de cambiar nada.",
+        what: "<strong>Por qué:</strong> Estás sacando una conclusión enorme con un silencio corto. Antes de salir a vender desde el miedo o bajar precios, necesitás saber en qué parte exacta se frenó el embudo.",
+        prompt: "Hoy hice una mini-auditoría de por qué se frenaron las consultas esta semana y ya tengo claro el punto exacto. Quiero usar esa lucidez para publicar una sola pieza directa y útil (sin hablar de ventas mías ni desde el miedo). Ayudame a redactarla con mi voz:"
       },
       3: {
-        quote: "“Siento que si no vendo, mi oferta fracasó”",
-        noShiftTitle: "No la des por muerta todavía.",
-        noShiftWhat: "<strong>Qué es:</strong> Hoy estás tomando una semana lenta como sentencia de muerte de tu oferta. Cuando creés que fracasó, la abandonás o la cambiás de golpe —y nadie le compra a algo que la propia creadora ya dio por muerto.",
-        mirror: "Dónde hoy ella se está midiendo a sí misma por un número o un resultado externo en vez de ver el valor real que ya tiene?",
-        prompt: "Hoy hice una pausa con una urgencia económica que me aparecía y sentí cómo bajó un cambio. Ahora quiero usar esa claridad para hablarle de verdad a esa mujer que llega a mis espacios sintiendo algo parecido (pero sin hablar de mí, ni de mis ofertas, ni desde la urgencia). Te cuento en crudo la escena suya que me vino a la cabeza para que me la bajes a una pieza simple y filosa:",
-        tacticalType: "offer"
+        title: "No des por muerta una oferta viva.",
+        what: "<strong>Por qué:</strong> Hoy estás tomando una semana lenta como sentencia de muerte de tu oferta. Cuando creés que fracasó, la abandonás o la cambiás de golpe —y nadie le compra a algo que la propia creadora ya dio por muerto.",
+        prompt: "Hoy revisé mi oferta con la cabeza fría y sé que no fracasó: solo necesita más claridad en el punto donde la gente se traba. Ayudame a escribir una sola pieza directa que responda esa duda concreta y muestre con firmeza qué resuelve mi propuesta (sin sonar a la defensiva ni rogar):"
       },
       4: {
-        quote: "“Me cuesta salir a vender sin sentir que molesto o que parezco desesperada”",
-        noShiftTitle: "Bajalo a una invitación directa y sin culpa.",
-        noShiftWhat: "<strong>Qué es:</strong> Acá no hay pánico financiero: hay incomodidad de pedir. Tu servicio es valioso, pero cuando dudás, lo escondés atrás de rodeos.",
-        mirror: "Qué le está costando pedir o elegir hoy por miedo a quedar mal o parecer demasiado?",
-        prompt: "Hoy hice una pausa con una incomodidad al ofrecer lo mío y sentí cómo bajó un cambio. Ahora quiero usar esa claridad para hablarle de verdad a esa mujer que llega a mis espacios sintiendo algo parecido (pero sin hablar de mí, ni de ventas mías, ni desde la urgencia). Te cuento en crudo la escena suya que me vino a la cabeza para que me la bajes a una pieza simple y filosa:",
-        tacticalType: "invite"
+        title: "Bajalo a una invitación directa y sin culpa.",
+        what: "<strong>Por qué:</strong> Acá no hay pánico financiero: hay incomodidad de pedir. Tu servicio es valioso, pero cuando dudás, lo escondés atrás de rodeos.",
+        prompt: "Ya tengo clara mi invitación directa para hoy. Si quiero acompañarla con una pieza de contenido que sostenga esa misma seguridad (sin rodeos, sin justificarme y sin frases agresivas de venta), ayudame a escribirla en un formato corto y claro:"
       }
     };
 
-    function buildTacticalHTML(type, suffix) {
-      if (type === "msg") {
+    let currentOption = 1;
+    let timer1 = null;
+    let state1 = "idle";
+
+    function buildTacticalHTML(num) {
+      if (num === 1) {
         return `
           <div class="callout mint">
             <strong>Qué hacer ahora:</strong> Elegí <strong>3 personas</strong> que te compraron antes o te pidieron info en los últimos meses y mandales un mensaje directo con una propuesta concreta, sin pedir permiso ni dar lástima.
           </div>
           <p class="connector">Adaptá lo que está entre corchetes y envialo hoy:</p>
-          <div class="prompt-box" id="tactical-msg-${suffix}">Hola [Nombre], pensé en vos hoy porque estoy abriendo [X cupos / 1 espacio corto de Y] para trabajar puntualmente [resultado concreto]. No sé si hoy estás en ese momento, pero si te sirve resolver esto antes de que termine el mes, avisame y te paso los detalles.</div>
-          <button class="btn btn-primary" onclick="copyText('tactical-msg-${suffix}', 'toast-msg-${suffix}')">Copiar mensaje base</button>
-          <div class="copied-toast" id="toast-msg-${suffix}"></div>
+          <div class="prompt-box" id="tactical-msg">Hola [Nombre], pensé en vos hoy porque estoy abriendo [X cupos / 1 espacio corto de Y] para trabajar puntualmente [resultado concreto]. No sé si hoy estás en ese momento, pero si te sirve resolver esto antes de que termine el mes, avisame y te paso los detalles.</div>
+          <button class="btn btn-primary" onclick="copyText('tactical-msg', 'toast-msg')">Copiar mensaje base</button>
+          <div class="copied-toast" id="toast-msg"></div>
         `;
       }
-      if (type === "audit") {
+      if (num === 2) {
         return `
           <p style="font-size:14px; margin-bottom:8px;"><strong>Mini-auditoría de 5 minutos:</strong> tocá cuál de estos tres eslabones sentís que falló esta semana:</p>
           <div class="audit-options">
-            <button class="audit-btn" onclick="selectAudit(this, '1', '${suffix}')">1. Visibilidad: en los últimos 10 días publiqué cosas muy generales</button>
-            <button class="audit-btn" onclick="selectAudit(this, '2', '${suffix}')">2. Puente: no dije literal qué vendo ni cómo se entra</button>
-            <button class="audit-btn" onclick="selectAudit(this, '3', '${suffix}')">3. Conversación: tengo DMs o reacciones viejas sin seguimiento</button>
+            <button class="audit-btn" onclick="selectAudit(this, '1')">1. Visibilidad: en los últimos 10 días publiqué cosas muy generales</button>
+            <button class="audit-btn" onclick="selectAudit(this, '2')">2. Puente: no dije literal qué vendo ni cómo se entra</button>
+            <button class="audit-btn" onclick="selectAudit(this, '3')">3. Conversación: tengo DMs o reacciones viejas sin seguimiento</button>
           </div>
-          <div class="audit-result" id="audit-res-${suffix}"></div>
+          <div class="audit-result" id="audit-res"></div>
         `;
       }
-      if (type === "offer") {
+      if (num === 3) {
         return `
           <div class="callout mint">
-            <strong>Recuperá agencia con 1 solo movimiento (sin rehacer tu oferta de cero):</strong>
+            <strong>Recuperá agencia con 1 solo movimiento (sin rehacer todo de cero):</strong>
           </div>
           <div class="audit-options">
-            <button class="audit-btn" onclick="selectOfferCheck(this, 'none', '${suffix}')">Nadie me preguntó todavía</button>
-            <button class="audit-btn" onclick="selectOfferCheck(this, 'asked', '${suffix}')">Me preguntaron pero no cerraron</button>
+            <button class="audit-btn" onclick="selectOfferCheck(this, 'none')">Nadie me preguntó todavía</button>
+            <button class="audit-btn" onclick="selectOfferCheck(this, 'asked')">Me preguntaron pero no cerraron</button>
           </div>
-          <div class="audit-result" id="offer-res-${suffix}"></div>
+          <div class="audit-result" id="offer-res"></div>
         `;
       }
-      if (type === "invite") {
+      if (num === 4) {
         return `
           <div class="callout mint">
             <strong>Qué hacer ahora:</strong> Hoy no inventes contenido largo ni te justifiques. Llevate este prompt para que tu bot te redacte 1 historia corta y 1 mensaje directo claro y firme.
           </div>
-          <div class="prompt-box" id="tactical-inv-${suffix}">Tengo una oferta lista pero me cuesta ofrecerla directo sin sentir que molesto o que parezco desesperada. Te cuento brevemente qué es y para quién es: [CONTÁ EN 2 LÍNEAS]. Redactame 1 sola historia corta (y 1 opción de mensaje directo para responder si me escriben) que sea clara, segura y sin rodeos ni frases de venta agresiva.</div>
-          <button class="btn btn-primary" onclick="copyText('tactical-inv-${suffix}', 'toast-inv-${suffix}')">Copiar prompt de invitación limpia</button>
-          <div class="copied-toast" id="toast-inv-${suffix}"></div>
+          <div class="prompt-box" id="tactical-inv">Tengo una oferta lista pero me cuesta ofrecerla directo sin sentir que molesto o que parezco desesperada. Te cuento brevemente qué es y para quién es: [CONTÁ EN 2 LÍNEAS]. Redactame 1 sola historia corta (y 1 opción de mensaje directo para responder si me escriben) que sea clara, segura y sin rodeos ni frases de venta agresiva.</div>
+          <button class="btn btn-primary" onclick="copyText('tactical-inv', 'toast-inv')">Copiar prompt de invitación limpia</button>
+          <div class="copied-toast" id="toast-inv"></div>
         `;
       }
       return "";
     }
 
-    function selectAudit(btn, choice, suffix) {
+    function selectAudit(btn, choice) {
       btn.parentElement.querySelectorAll('.audit-btn').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
-      const res = document.getElementById('audit-res-' + suffix);
+      const res = document.getElementById('audit-res');
       const answers = {
         '1': "<strong>Tu acción de hoy:</strong> No te faltan clientas, te falta filo. Usá tu próxima pieza solo para nombrar una escena real donde ella la está pasando mal.",
         '2': "<strong>Tu acción de hoy:</strong> Hacé 1 historia directa diciendo qué ofrecés y qué tienen que responder si quieren detalles.",
@@ -690,10 +464,10 @@
       res.classList.add('show');
     }
 
-    function selectOfferCheck(btn, choice, suffix) {
+    function selectOfferCheck(btn, choice) {
       btn.parentElement.querySelectorAll('.audit-btn').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
-      const res = document.getElementById('offer-res-' + suffix);
+      const res = document.getElementById('offer-res');
       if (choice === 'none') {
         res.innerHTML = "<strong>Tu acción de hoy:</strong> Falta claridad en el <em>para quién</em> y el <em>qué resuelve</em>, no en tu capacidad. No la des por muerta hasta haberla mostrado 10 veces de forma literal.";
       } else {
@@ -701,12 +475,6 @@
       }
       res.classList.add('show');
     }
-
-    let currentOption = 1;
-    let timer1 = null;
-    let state1 = "idle";
-    let timer3 = null;
-    let state3 = "idle";
 
     function goTo(step) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -717,34 +485,25 @@
       const target = document.getElementById('screen-' + step);
       if (target) target.classList.add('active');
 
-      stopTimers();
-
-      if (step === 1) resetCircle1();
-      if (step === 3) resetCircle3();
-
-      if (step === 7) {
-        document.getElementById('mirror-question').innerHTML = data[currentOption].mirror;
-      }
-
-      if (step === 8) {
-        const d = data[currentOption];
-        document.getElementById('alchemy-prompt').textContent = d.prompt;
-        document.getElementById('toast-alchemy').textContent = "";
-        document.getElementById('step8-tactical').innerHTML = buildTacticalHTML(d.tacticalType, 's8');
-        switchTab('content');
-      }
-    }
-
-    function switchTab(tab) {
-      document.getElementById('tab-btn-content').classList.toggle('active', tab === 'content');
-      document.getElementById('tab-btn-action').classList.toggle('active', tab === 'action');
-      document.getElementById('tab-content').classList.toggle('active', tab === 'content');
-      document.getElementById('tab-action').classList.toggle('active', tab === 'action');
-    }
-
-    function stopTimers() {
       if (timer1) clearTimeout(timer1);
-      if (timer3) clearTimeout(timer3);
+      if (step === 1) resetCircle1();
+
+      if (step === 3) {
+        const d = data[currentOption];
+        document.getElementById('tactical-title').innerHTML = d.title;
+        document.getElementById('tactical-what').innerHTML = d.what;
+        document.getElementById('tactical-body').innerHTML = buildTacticalHTML(currentOption);
+      }
+
+      if (step === 4) {
+        document.getElementById('optional-prompt').textContent = data[currentOption].prompt;
+        document.getElementById('toast-opt').textContent = "";
+      }
+    }
+
+    function selectOption(num) {
+      currentOption = num;
+      goTo(3);
     }
 
     function resetCircle1() {
@@ -762,7 +521,7 @@
     }
 
     function startBreath1() {
-      stopTimers();
+      if (timer1) clearTimeout(timer1);
       state1 = "running";
       const ring = document.getElementById('breath-ring-1');
       const count = document.getElementById('breath-count-1');
@@ -774,8 +533,8 @@
         if (cycle > 2) {
           state1 = "done";
           ring.className = "breath-ring";
-          ring.textContent = "Listo →";
-          count.textContent = "Tocá el círculo para seguir";
+          ring.textContent = "Seguir →";
+          count.textContent = "Tocá el círculo para continuar";
           repeat.classList.add('show');
           return;
         }
@@ -792,68 +551,6 @@
         }, 4000);
       }
       runCycle();
-    }
-
-    function resetCircle3() {
-      state3 = "idle";
-      const ring = document.getElementById('breath-ring-3');
-      ring.className = "breath-ring mint-ring";
-      ring.textContent = "Expandir";
-      document.getElementById('breath-count-3').textContent = "2 respiraciones para abrir espacio";
-      document.getElementById('repeat-3').classList.remove('show');
-    }
-
-    function handleCircle3() {
-      if (state3 === "idle") startBreath3();
-      else if (state3 === "done") goTo(4);
-    }
-
-    function startBreath3() {
-      stopTimers();
-      state3 = "running";
-      const ring = document.getElementById('breath-ring-3');
-      const count = document.getElementById('breath-count-3');
-      const repeat = document.getElementById('repeat-3');
-      repeat.classList.remove('show');
-      let cycle = 1;
-
-      function runCycle() {
-        if (cycle > 2) {
-          state3 = "done";
-          ring.className = "breath-ring mint-ring";
-          ring.textContent = "Listo →";
-          count.textContent = "Tocá el círculo para continuar";
-          repeat.classList.add('show');
-          return;
-        }
-        ring.className = "breath-ring mint-ring inhale";
-        ring.textContent = "Abrí espacio...";
-        count.textContent = `Expansión ${cycle} de 2`;
-        timer3 = setTimeout(() => {
-          ring.className = "breath-ring mint-ring exhale";
-          ring.textContent = "Soltá suave...";
-          timer3 = setTimeout(() => {
-            cycle++;
-            runCycle();
-          }, 6000);
-        }, 4000);
-      }
-      runCycle();
-    }
-
-    function selectOption(num) {
-      currentOption = num;
-      document.getElementById('selected-quote').textContent = data[num].quote;
-      goTo(5);
-    }
-
-    function showNoShift() {
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById('screen-noshift').classList.add('active');
-      const d = data[currentOption];
-      document.getElementById('noshift-title').innerHTML = d.noShiftTitle;
-      document.getElementById('noshift-what').innerHTML = d.noShiftWhat;
-      document.getElementById('noshift-tactical').innerHTML = buildTacticalHTML(d.tacticalType, 'ns');
     }
 
     function fallbackCopy(text) {
@@ -889,3 +586,10 @@
   </script>
 </body>
 </html>
+"""
+
+with open("urgencia-v2.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("urgencia-v2.html creado con éxito. Bytes:", len(html_content.encode("utf-8")))
+print("Cantidad de '¿' en el archivo:", html_content.count("¿"))
