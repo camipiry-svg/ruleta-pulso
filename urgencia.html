@@ -96,8 +96,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin: 24px 0 10px;
-      min-height: 205px;
+      margin: 22px 0 10px;
+      min-height: 195px;
     }
 
     .breath-ring {
@@ -120,6 +120,10 @@
     }
 
     .breath-ring:hover { transform: scale(1.03); }
+
+    .breath-ring.mint-ring {
+      background: radial-gradient(circle at 30% 30%, var(--mint), var(--lavender));
+    }
 
     .breath-ring.inhale {
       transform: scale(1.3);
@@ -178,6 +182,47 @@
     .btn-primary:hover { opacity: 0.92; }
     .btn-soft { background: #f5f0ea; color: var(--ink); margin-top: 8px; }
     .btn-soft:hover { background: #ece4db; }
+    .btn-mint { background: var(--mint); color: var(--mint-dark); }
+    .btn-mint:hover { opacity: 0.9; }
+
+    /* Chips de sensaciones (Paso 4A) */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 14px 0 8px;
+      justify-content: center;
+    }
+
+    .chip {
+      border: 1.5px solid var(--border);
+      background: #fcfaf7;
+      color: var(--ink);
+      border-radius: 99px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip:hover { background: var(--lavender); border-color: #c8b3ff; }
+    .chip.selected {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    /* Explicación de los dos caminos */
+    .path-note {
+      background: #f8f6f3;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: #4a4541;
+      line-height: 1.45;
+    }
 
     /* Opciones */
     .options {
@@ -310,6 +355,7 @@
       <div class="dot" id="dot-2"></div>
       <div class="dot" id="dot-3"></div>
       <div class="dot" id="dot-4"></div>
+      <div class="dot" id="dot-5"></div>
     </div>
 
     <!-- PASO 1: FRENO FISIOLÓGICO (VALIDACIÓN REAL) -->
@@ -344,32 +390,70 @@
       </div>
     </div>
 
-    <!-- PASO 3: HERRAMIENTA TÁCTICA DIRECTA -->
+    <!-- PASO 3: OPCIÓN 1 (TANGIBLE) -->
     <div class="screen" id="screen-3">
-      <div class="eyebrow">Paso 3</div>
+      <div class="eyebrow">Paso 3 · Opción 1 (Tangible)</div>
+      <div class="path-note">
+        <strong>Primero bajamos la urgencia en lo concreto.</strong> Esta opción aumenta tus posibilidades de venta de manera tangible porque separa la desesperación de la comunicación.
+      </div>
       <h2 id="tactical-title"></h2>
       <div class="callout pink" id="tactical-what"></div>
       <div id="tactical-body"></div>
 
-      <button class="btn btn-soft" style="margin-top: 14px;" onclick="goTo(4)">Ya tengo mi acción · Ver plus opcional →</button>
+      <div id="opt2-divider" style="margin-top: 18px; padding-top: 14px; border-top: 1px dashed #dfd6cc;">
+        <p style="font-size: 13px; color: #66615d; margin-bottom: 10px;">
+          <strong>Opción 2 (Alquimia · Opcional):</strong> Si ya tenés esta acción clara y querés usar esa urgencia para conectar desde el servicio, hacé el mini body-talk de 2 pasos:
+        </p>
+        <button class="btn btn-soft" onclick="goTo(4)">Ir a Opción 2: usar la urgencia para conectar →</button>
+      </div>
 
       <div class="footer-nav">
         <button class="link-btn" onclick="goTo(2)">← Elegir otra opción</button>
       </div>
     </div>
 
-    <!-- PASO 4: CIERRE OPCIONAL (SOLO SI QUIERE SUMAR UN POST) -->
+    <!-- PASO 4: MINI BODY-TALK (QUÉ TE DARÍA ESA PLATA + EXPANDIR) -->
     <div class="screen" id="screen-4">
-      <div class="eyebrow">Paso 4 · Opcional</div>
-      <h2>Si hoy te queda resto para crear contenido.</h2>
-      <p>Con la acción concreta ya resuelta, no hace falta forzar un post. Pero si querés transformar esa lucidez en una pieza directa (sin hablar de tu urgencia ni rogar), llevate este prompt:</p>
+      <div class="eyebrow">Paso 4 · Mini body-talk</div>
+      <h2>En el fondo, qué te daría esa plata?</h2>
+      <p>Más allá del número, elegí la sensación real que te resolvería tenerla hoy:</p>
 
-      <div class="prompt-box" id="optional-prompt"></div>
-      <button class="btn btn-primary" onclick="copyText('optional-prompt', 'toast-opt')">Copiar prompt para mi bot</button>
-      <div class="copied-toast" id="toast-opt"></div>
+      <div class="chips" id="feeling-chips">
+        <button class="chip" onclick="selectFeeling(this, 'paz y silencio mental')">Paz</button>
+        <button class="chip" onclick="selectFeeling(this, 'libertad para elegir')">Libertad</button>
+        <button class="chip" onclick="selectFeeling(this, 'respaldo y sostén')">Respaldo</button>
+        <button class="chip" onclick="selectFeeling(this, 'aire y liviandad')">Aire / liviandad</button>
+        <button class="chip" onclick="selectFeeling(this, 'tranquilidad')">Tranquilidad</button>
+      </div>
+
+      <div id="expand-wrap" style="display:none; margin-top: 10px;">
+        <p style="text-align:center; font-size:13.5px; color:#544f4b; margin-bottom: 6px;">
+          Tocá el círculo y dejá que tu cuerpo registre un segundo cómo se siente tener <strong id="chosen-feeling-label"></strong>:
+        </p>
+        <div class="breath-wrap" style="min-height: 180px; margin-top: 10px;">
+          <button class="breath-ring mint-ring" id="breath-ring-4" onclick="handleCircle4()">Expandir</button>
+          <div class="breath-count" id="breath-count-4">2 respiraciones para expandir esa sensación</div>
+        </div>
+      </div>
 
       <div class="footer-nav">
-        <button class="link-btn" onclick="goTo(3)">← Volver a la acción</button>
+        <button class="link-btn" onclick="goTo(3)">← Volver</button>
+      </div>
+    </div>
+
+    <!-- PASO 5: ESPEJO + PROMPT CONECTADO -->
+    <div class="screen" id="screen-5">
+      <div class="eyebrow">Paso 5 · Alquimia al servicio</div>
+      <h2>Ahora conectá esa sensación con ella.</h2>
+      <div class="callout lavender" id="mirror-text"></div>
+      <p class="connector">No tenés que contestar acá. Dejá que te venga una escena cotidiana suya, copiá este prompt y contásela en crudo a tu bot:</p>
+
+      <div class="prompt-box" id="alchemy-prompt"></div>
+      <button class="btn btn-primary" onclick="copyText('alchemy-prompt', 'toast-alchemy')">Copiar prompt para mi bot</button>
+      <div class="copied-toast" id="toast-alchemy"></div>
+
+      <div class="footer-nav">
+        <button class="link-btn" onclick="goTo(4)">← Cambiar sensación</button>
         <button class="link-btn" onclick="goTo(1)">Reiniciar</button>
       </div>
     </div>
@@ -379,29 +463,28 @@
     const data = {
       1: {
         title: "Cerrá redes. La plata rápida está en el 1 a 1.",
-        what: "<strong>Por qué:</strong> Cuando el cuerpo lee amenaza de plata, el feed de Instagram es el peor lugar para resolverlo (es lento y te hace sonar desesperada). La plata rápida casi siempre está en tu círculo tibio.",
-        prompt: "Hoy separé mi urgencia económica real de la ansiedad y ya tomé una acción concreta en el 1 a 1. Ahora, con la cabeza más fría, quiero crear una sola pieza de contenido que le hable directo a esa mujer que está necesitando resolver el problema que yo acompaño (sin hablar de mi situación ni sonar desesperada). Ayudame a bajarlo a un texto corto y filoso:"
+        what: "<strong>Por qué:</strong> Cuando el cuerpo lee amenaza de plata, el feed de Instagram es el peor lugar para resolverlo (es lento y te hace sonar desesperada). La plata rápida casi siempre está en tu círculo tibio."
       },
       2: {
         title: "Revisá en qué parte se frenó antes de cambiar nada.",
-        what: "<strong>Por qué:</strong> Estás sacando una conclusión enorme con un silencio corto. Antes de salir a vender desde el miedo o bajar precios, necesitás saber en qué parte exacta se frenó el embudo.",
-        prompt: "Hoy hice una mini-auditoría de por qué se frenaron las consultas esta semana y ya tengo claro el punto exacto. Quiero usar esa lucidez para publicar una sola pieza directa y útil (sin hablar de ventas mías ni desde el miedo). Ayudame a redactarla con mi voz:"
+        what: "<strong>Por qué:</strong> Estás sacando una conclusión enorme con un silencio corto. Antes de salir a vender desde el miedo o bajar precios, necesitás saber en qué parte exacta se frenó el embudo."
       },
       3: {
         title: "No des por muerta una oferta viva.",
-        what: "<strong>Por qué:</strong> Hoy estás tomando una semana lenta como sentencia de muerte de tu oferta. Cuando creés que fracasó, la abandonás o la cambiás de golpe —y nadie le compra a algo que la propia creadora ya dio por muerto.",
-        prompt: "Hoy revisé mi oferta con la cabeza fría y sé que no fracasó: solo necesita más claridad en el punto donde la gente se traba. Ayudame a escribir una sola pieza directa que responda esa duda concreta y muestre con firmeza qué resuelve mi propuesta (sin sonar a la defensiva ni rogar):"
+        what: "<strong>Por qué:</strong> Hoy estás tomando una semana lenta como sentencia de muerte de tu oferta. Cuando creés que fracasó, la abandonás o la cambiás de golpe —y nadie le compra a algo que la propia creadora ya dio por muerto."
       },
       4: {
         title: "Bajalo a una invitación directa y sin culpa.",
-        what: "<strong>Por qué:</strong> Acá no hay pánico financiero: hay incomodidad de pedir. Tu servicio es valioso, pero cuando dudás, lo escondés atrás de rodeos.",
-        prompt: "Ya tengo clara mi invitación directa para hoy. Si quiero acompañarla con una pieza de contenido que sostenga esa misma seguridad (sin rodeos, sin justificarme y sin frases agresivas de venta), ayudame a escribirla en un formato corto y claro:"
+        what: "<strong>Por qué:</strong> Acá no hay pánico financiero: hay incomodidad de pedir. Tu servicio es valioso, pero cuando dudás, lo escondés atrás de rodeos."
       }
     };
 
     let currentOption = 1;
+    let chosenFeeling = "tranquilidad";
     let timer1 = null;
     let state1 = "idle";
+    let timer4 = null;
+    let state4 = "idle";
 
     function buildTacticalHTML(num) {
       if (num === 1) {
@@ -455,12 +538,13 @@
       btn.parentElement.querySelectorAll('.audit-btn').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
       const res = document.getElementById('audit-res');
-      const answers = {
-        '1': "<strong>Tu acción de hoy:</strong> No te faltan clientas, te falta filo. Usá tu próxima pieza solo para nombrar una escena real donde ella la está pasando mal.",
-        '2': "<strong>Tu acción de hoy:</strong> Hacé 1 historia directa diciendo qué ofrecés y qué tienen que responder si quieren detalles.",
-        '3': "<strong>Tu acción de hoy:</strong> Escribile a 2 o 3 de esas personas que ya mostraron interés y cerrá la conversación pendiente."
-      };
-      res.innerHTML = answers[choice] + '<br><span style="font-size:12.5px; opacity:0.85;">El silencio casi nunca es “mi negocio murió”: casi siempre es uno de estos tres eslabones suelto.</span>';
+      if (choice === '1') {
+        res.innerHTML = '<strong>El siguiente paso acá es conectar:</strong> No te faltan clientas, falta volver a hablarle directo a lo que ella está buscando hoy. Vamos al mini body-talk para bajarlo a una pieza real:<br><button class="btn btn-primary" style="margin-top:10px;" onclick="goTo(4)">Ir directo al mini body-talk →</button>';
+      } else if (choice === '2') {
+        res.innerHTML = "<strong>Tu acción de hoy:</strong> Hacé 1 historia directa diciendo qué ofrecés y qué tienen que responder si quieren detalles.<br><span style="font-size:12.5px; opacity:0.85;">El silencio casi nunca es “mi negocio murió”: casi siempre es uno de estos tres eslabones suelto.</span>";
+      } else {
+        res.innerHTML = "<strong>Tu acción de hoy:</strong> Escribile a 2 o 3 de esas personas que ya mostraron interés y cerrá la conversación pendiente.<br><span style="font-size:12.5px; opacity:0.85;">El silencio casi nunca es “mi negocio murió”: casi siempre es uno de estos tres eslabones suelto.</span>";
+      }
       res.classList.add('show');
     }
 
@@ -476,6 +560,15 @@
       res.classList.add('show');
     }
 
+    function selectFeeling(btn, feeling) {
+      document.querySelectorAll('#feeling-chips .chip').forEach(c => c.classList.remove('selected'));
+      btn.classList.add('selected');
+      chosenFeeling = feeling;
+      document.getElementById('chosen-feeling-label').textContent = feeling;
+      document.getElementById('expand-wrap').style.display = 'block';
+      resetCircle4();
+    }
+
     function goTo(step) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.dot').forEach((d, idx) => {
@@ -486,6 +579,8 @@
       if (target) target.classList.add('active');
 
       if (timer1) clearTimeout(timer1);
+      if (timer4) clearTimeout(timer4);
+
       if (step === 1) resetCircle1();
 
       if (step === 3) {
@@ -496,8 +591,16 @@
       }
 
       if (step === 4) {
-        document.getElementById('optional-prompt').textContent = data[currentOption].prompt;
-        document.getElementById('toast-opt').textContent = "";
+        document.querySelectorAll('#feeling-chips .chip').forEach(c => c.classList.remove('selected'));
+        document.getElementById('expand-wrap').style.display = 'none';
+      }
+
+      if (step === 5) {
+        document.getElementById('mirror-text').innerHTML =
+          `Con esa sensación de <strong>${chosenFeeling}</strong> todavía presente en tu cuerpo, pensá en esa mujer que llega a tus espacios: <strong>en qué momento de su día ella está buscando exactamente ese mismo tipo de ${chosenFeeling}</strong>, en el área que vos acompañás?`;
+        document.getElementById('alchemy-prompt').textContent =
+          `Hoy trabajé con la urgencia económica desde el cuerpo y descubrí que, en el fondo, lo que más estaba buscando sentir es ${chosenFeeling}. Ahora quiero crear una sola pieza de contenido que le hable directo a esa mujer que llega a mis espacios buscando exactamente esa misma sensación en el área que yo acompaño (cero hablar de plata mía, cero urgencia, cero rogar). Te cuento en crudo la escena cotidiana suya que me vino a la cabeza para que me la bajes a un texto corto y filoso:`;
+        document.getElementById('toast-alchemy').textContent = "";
       }
     }
 
@@ -545,6 +648,49 @@
           ring.className = "breath-ring exhale";
           ring.textContent = "Soltá largo...";
           timer1 = setTimeout(() => {
+            cycle++;
+            runCycle();
+          }, 6000);
+        }, 4000);
+      }
+      runCycle();
+    }
+
+    function resetCircle4() {
+      state4 = "idle";
+      const ring = document.getElementById('breath-ring-4');
+      ring.className = "breath-ring mint-ring";
+      ring.textContent = "Expandir";
+      document.getElementById('breath-count-4').textContent = "2 respiraciones para expandir esa sensación";
+    }
+
+    function handleCircle4() {
+      if (state4 === "idle") startBreath4();
+      else if (state4 === "done") goTo(5);
+    }
+
+    function startBreath4() {
+      if (timer4) clearTimeout(timer4);
+      state4 = "running";
+      const ring = document.getElementById('breath-ring-4');
+      const count = document.getElementById('breath-count-4');
+      let cycle = 1;
+
+      function runCycle() {
+        if (cycle > 2) {
+          state4 = "done";
+          ring.className = "breath-ring mint-ring";
+          ring.textContent = "Conectar →";
+          count.textContent = "Tocá el círculo para seguir";
+          return;
+        }
+        ring.className = "breath-ring mint-ring inhale";
+        ring.textContent = "Expandí...";
+        count.textContent = `Respiración ${cycle} de 2`;
+        timer4 = setTimeout(() => {
+          ring.className = "breath-ring mint-ring exhale";
+          ring.textContent = "Sostenelo suave...";
+          timer4 = setTimeout(() => {
             cycle++;
             runCycle();
           }, 6000);
