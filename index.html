@@ -3,314 +3,987 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PULSO · Ruleta de Disparadores</title>
+  <title>Ruleta de Disparadores Creativos</title>
+  <!-- Google Fonts: Cormorant Garamond (editorial) & Plus Jakarta Sans (clean UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-cream: #FAF5F0;
+      --surface: #FFFFFF;
+      --ink: #1E1B18;
+      --ink-soft: #5C554E;
+      --border-soft: #EAE2D8;
+      --shadow-subtle: 0 18px 45px rgba(30, 27, 24, 0.08);
+      --shadow-card: 0 14px 36px rgba(30, 27, 24, 0.06);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      font-family: 'DM Sans', sans-serif;
-      background: #FBF5EE;
-      color: #2B211E;
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      font-family: var(--font-sans);
       min-height: 100vh;
+      line-height: 1.55;
+      padding: 28px 16px 64px;
       display: flex;
       flex-direction: column;
       align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Header Editorial */
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+      max-width: 560px;
+      padding: 0 8px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(2rem, 6vw, 2.85rem);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .instructions-list {
+      list-style: none;
+      counter-reset: step;
+      text-align: left;
+      display: grid;
+      gap: 6px;
+      margin: 0 auto;
+      max-width: 500px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-size: clamp(0.84rem, 2.3vw, 0.91rem);
+      color: var(--ink-soft);
+      line-height: 1.42;
+    }
+
+    .instructions-list li {
+      counter-increment: step;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .instructions-list li::before {
+      content: counter(step);
+      flex-shrink: 0;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background-color: var(--ink);
+      color: var(--surface);
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      padding: 28px 16px;
+      margin-top: 2px;
     }
 
-    .title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.8rem;
-      font-weight: 400;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-      color: #2B211E;
-    }
-
-    .subtitle {
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #7D6A63;
-      margin-bottom: 24px;
-    }
-
-    .wheel-wrapper {
+    /* Wheel Stage */
+    .wheel-stage {
       position: relative;
-      width: 340px;
-      height: 340px;
-      max-width: 90vw;
-      max-height: 90vw;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px auto 24px;
+      padding-top: 14px;
     }
 
+    /* Dark triangular pointer at top */
     .pointer {
       position: absolute;
-      top: -12px;
+      top: 0px;
       left: 50%;
       transform: translateX(-50%);
       width: 0;
       height: 0;
-      border-left: 14px solid transparent;
-      border-right: 14px solid transparent;
-      border-top: 26px solid #2B211E;
-      z-index: 10;
-      filter: drop-shadow(0 3px 4px rgba(43,33,30,0.2));
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-top: 26px solid var(--ink);
+      z-index: 20;
+      filter: drop-shadow(0 4px 6px rgba(30, 27, 24, 0.16));
     }
 
-    canvas {
+    /* Outer white ring with subtle shadow */
+    .wheel-frame {
+      position: relative;
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      box-shadow: 0 14px 36px rgba(43, 33, 30, 0.12);
-      border: 6px solid #FFFFFF;
+      background: var(--surface);
+      padding: 12px;
+      box-shadow: var(--shadow-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    /* Botón circular central */
-    .center-spin-btn {
+    canvas#wheelCanvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+      cursor: pointer;
+    }
+
+    /* Central black circular GIRAR button */
+    .spin-btn {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 78px;
-      height: 78px;
+      width: clamp(78px, 21vw, 96px);
+      height: clamp(78px, 21vw, 96px);
       border-radius: 50%;
-      background: #2B211E;
-      color: #FBF5EE;
-      border: 4px solid #FBF5EE;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.72rem;
+      background-color: var(--ink);
+      color: var(--surface);
+      border: 4px solid var(--surface);
+      font-family: var(--font-sans);
+      font-size: clamp(0.75rem, 2.2vw, 0.85rem);
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       cursor: pointer;
-      z-index: 12;
-      box-shadow: 0 6px 18px rgba(43, 33, 30, 0.25);
-      transition: transform 0.15s ease, background 0.2s ease;
+      z-index: 15;
+      box-shadow: 0 8px 20px rgba(30, 27, 24, 0.28);
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
     }
 
-    .center-spin-btn:hover {
-      background: #463530;
+    .spin-btn:hover:not(:disabled) {
       transform: translate(-50%, -50%) scale(1.06);
+      background-color: #2c2723;
+      box-shadow: 0 10px 24px rgba(30, 27, 24, 0.34);
     }
 
-    .center-spin-btn:active {
+    .spin-btn:active:not(:disabled) {
       transform: translate(-50%, -50%) scale(0.96);
     }
 
-    .center-spin-btn:disabled {
-      opacity: 0.7;
+    .spin-btn:disabled {
       cursor: not-allowed;
-      transform: translate(-50%, -50%);
+      opacity: 0.92;
     }
 
-    .result-card {
-      margin-top: 28px;
-      max-width: 440px;
+    /* Result Editorial Card */
+    .result-wrapper {
       width: 100%;
-      background: #FFFFFF;
-      border: 1px solid #EAE0D5;
-      border-radius: 20px;
-      padding: 22px 24px;
-      text-align: center;
-      box-shadow: 0 10px 28px rgba(43, 33, 30, 0.06);
+      max-width: 580px;
       display: none;
-      animation: fadeIn 0.35s ease;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      margin-bottom: 24px;
     }
 
-    .result-card.show {
+    .result-wrapper.visible {
       display: block;
     }
 
-    .result-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #9A847B;
-      margin-bottom: 8px;
+    .result-wrapper.shown {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    .result-text {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem;
-      line-height: 1.3;
-      color: #2B211E;
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .result-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .color-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(30, 27, 24, 0.12);
+    }
+
+    .result-number {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .result-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 5vw, 2.2rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
       margin-bottom: 14px;
     }
 
-    .copy-btn {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      background: #F4ECE3;
-      color: #2B211E;
-      border: none;
-      padding: 8px 18px;
+    .result-question {
+      font-size: clamp(1rem, 2.8vw, 1.08rem);
+      line-height: 1.62;
+      color: var(--ink);
+      margin-bottom: 22px;
+      padding-left: 14px;
+      border-left: 3px solid var(--border-soft);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+    }
+
+    .raw-input {
+      width: 100%;
+      min-height: 104px;
+      resize: vertical;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-cream);
+      padding: 14px 16px;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: var(--ink);
+      margin-bottom: 18px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .raw-input::placeholder {
+      color: #968D84;
+    }
+
+    .raw-input:focus {
+      outline: none;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(30, 27, 24, 0.08);
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .actions {
+        flex-direction: row;
+        align-items: center;
+      }
+      .btn-primary {
+        flex: 1;
+      }
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 20px;
       border-radius: 999px;
+      border: none;
+      background-color: var(--ink);
+      color: var(--surface);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
       cursor: pointer;
-      transition: background 0.2s ease;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
-    .copy-btn:hover {
-      background: #E8DCD0;
+    .btn-primary:hover {
+      background-color: #2f2a25;
+      transform: translateY(-1px);
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary.copied {
+      background-color: #355E3B;
+    }
+
+    .btn-secondary {
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background-color: transparent;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-cream);
+      border-color: #D5C9BA;
+    }
+
+    /* Accordion / Toggle List of All 18 Prompts */
+    .list-section {
+      width: 100%;
+      max-width: 580px;
+      margin-top: 8px;
+    }
+
+    .toggle-list-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px dashed #D7CBBE;
+      color: var(--ink-soft);
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .toggle-list-btn:hover {
+      color: var(--ink);
+      border-color: var(--ink-soft);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .toggle-chevron {
+      display: inline-block;
+      transition: transform 0.25s ease;
+      font-size: 0.78rem;
+    }
+
+    .toggle-list-btn[aria-expanded="true"] .toggle-chevron {
+      transform: rotate(180deg);
+    }
+
+    .all-prompts {
+      display: none;
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .all-prompts.open {
+      display: block;
+    }
+
+    .prompt-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border-soft);
+      padding: 16px 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: background-color 0.15s ease;
+      font-family: var(--font-sans);
+    }
+
+    .prompt-item:last-child {
+      border-bottom: none;
+    }
+
+    .prompt-item:hover {
+      background-color: var(--bg-cream);
+    }
+
+    .prompt-item-badge {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .prompt-item-body {
+      flex: 1;
+    }
+
+    .prompt-item-title {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+
+    .prompt-item-text {
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    /* Footer note */
+    .hint {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: #8A8177;
+      text-align: center;
     }
   </style>
 </head>
 <body>
+  <main class="container">
+    <!-- Header Editorial -->
+    <header>
+      <h1>Estoy para explorar un disparador random</h1>
+      <ol class="instructions-list">
+        <li>Girá hasta que te toque un disparador que te guste.</li>
+        <li>Copiá el prompt y pegalo en tu bot de creación de contenido junto con tu respuesta en texto o audio.</li>
+        <li>O si preferís, pegá el prompt + la respuesta en tu hoja de borradores para editarlo más tarde.</li>
+        <li>No te olvides de responder en crudo, desprolijo y explayarte todo lo que quieras. ¡No pienses en contenido!</li>
+      </ol>
+    </header>
 
-  <h1 class="title">Pulso</h1>
-  <p class="subtitle">Ruleta de Disparadores</p>
+    <!-- Wheel Stage -->
+    <section class="wheel-stage" aria-label="Ruleta interactiva de disparadores creativos">
+      <div class="pointer" aria-hidden="true"></div>
+      <div class="wheel-frame">
+        <canvas id="wheelCanvas"></canvas>
+        <button id="spinBtn" class="spin-btn" type="button" aria-label="Girar la ruleta">
+          GIRAR
+        </button>
+      </div>
+    </section>
 
-  <div class="wheel-wrapper">
-    <div class="pointer"></div>
-    <canvas id="wheel" width="600" height="600"></canvas>
-    <button class="center-spin-btn" id="spinBtn">Girar</button>
-  </div>
+    <!-- Result Card (appears after spinning or selecting from list) -->
+    <section id="resultWrapper" class="result-wrapper" aria-live="polite">
+      <article class="result-card">
+        <div class="result-meta">
+          <span id="resultDot" class="color-dot"></span>
+          <span id="resultNumber" class="result-number">Disparador #01</span>
+        </div>
+        <h2 id="resultTitle" class="result-title">Tu esencia infantil</h2>
+        <p id="resultQuestion" class="result-question"></p>
 
-  <div class="result-card" id="resultCard">
-    <div class="result-label">Tu disparador de hoy</div>
-    <div class="result-text" id="resultText"></div>
-    <button class="copy-btn" id="copyBtn">Copiar consigna</button>
-  </div>
+        <label for="rawResponse" class="field-label">
+          Tu respuesta en crudo — opcional
+        </label>
+        <textarea
+          id="rawResponse"
+          class="raw-input"
+          placeholder="Podés volcar acá tus primeras ideas en bruto o dejarlo vacío y responder directo en el Bot (con texto o audio)."
+        ></textarea>
+
+        <div class="actions">
+          <button id="copyPromptBtn" class="btn-primary" type="button">
+            <span>Copiar prompt para tu bot de creación de contenido</span>
+          </button>
+          <button id="spinAgainBtn" class="btn-secondary" type="button">
+            Volver a girar
+          </button>
+        </div>
+        <p class="hint">
+          El prompt incluye la consigna, el contexto de material en crudo y tu respuesta si escribiste arriba.
+        </p>
+      </article>
+    </section>
+
+    <!-- Toggleable list of all 18 prompts -->
+    <section class="list-section">
+      <button
+        id="toggleListBtn"
+        class="toggle-list-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="allPromptsList"
+      >
+        <span>Ver todos los disparadores (18)</span>
+        <span class="toggle-chevron" aria-hidden="true">▼</span>
+      </button>
+      <div id="allPromptsList" class="all-prompts" role="list"></div>
+    </section>
+  </main>
 
   <script>
-    /* =========================================================================
-       👇 ZONA DE EDICIÓN (SOLO VOS EN GITHUB) 👇
-       Editá, agregá o borrá frases entre comillas, separadas por coma.
-       ========================================================================= */
-    const DISPARADORES = [
-      "Una opinión impopular de tu rubro que defendés a muerte",
-      "Algo que te dio bronca esta semana y qué revela de tu criterio",
-      "La excusa más común que escuchás en tus clientas",
-      "Un error que cometiste al principio y hoy te ahorra horas",
-      "Una escena cotidiana que conecta directo con tu trabajo",
-      "Lo que nadie se anima a decir sobre tu nicho",
-      "Qué parte de tu proceso te da fiaca explicar pero vale oro",
-      "Un límite que pusiste hace poco y cómo te cambió el aire"
+    // Editorial pastel palette matching the reference
+    const PALETTE = [
+      '#F4A7B9', // Rosa empolvado
+      '#EF9A5D', // Durazno / terracota suave
+      '#B4D36B', // Verde oliva claro
+      '#C7BFE6', // Lila suave
+      '#9AD1C8', // Turquesa pastel
+      '#F3DF72'  // Amarillo manteca
     ];
 
-    /* 👇 PALETA PASTEL NEÓN ARCOÍRIS (podés cambiar los hex si querés) 👇 */
-    const COLORES = [
-      "#F4A6C1", // Rosa chicle empolvado
-      "#F29E65", // Durazno burbuja
-      "#F4DC6D", // Amarillo sol manteca
-      "#A8D8CE", // Menta / aqua pastel
-      "#C5B9E8", // Lila bruma
-      "#B8D57A"  // Verde lima suave
-    ];
-    /* ========================================================================= */
-
-    const canvas = document.getElementById("wheel");
-    const ctx = canvas.getContext("2d");
-    const spinBtn = document.getElementById("spinBtn");
-    const resultCard = document.getElementById("resultCard");
-    const resultText = document.getElementById("resultText");
-    const copyBtn = document.getElementById("copyBtn");
-
-    let currentAngle = 0;
-    let isSpinning = false;
-
-    function wrapText(text, maxChars) {
-      const words = text.split(" ");
-      let line = "";
-      for (let i = 0; i < words.length; i++) {
-        if ((line + words[i]).length > maxChars) break;
-        line += (line ? " " : "") + words[i];
+    // Exact 18 creative triggers
+    const TRIGGERS = [
+      {
+        id: 1,
+        title: 'Tu esencia infantil',
+        question: '¿Qué hacías constantemente de chica que se coló en tu negocio aunque nadie te lo pidió y hoy es por lo que te eligen?'
+      },
+      {
+        id: 2,
+        title: 'La referencia cruzada',
+        question: 'Mirá la última serie, meme, libro o restaurante que te quedó resonando y completá: "Esto funciona exactamente igual que [mi tema] porque..."'
+      },
+      {
+        id: 3,
+        title: 'La foto instantánea',
+        question: 'Mirá lo que tenés enfrente ahora (tu mesa, mate, pantalla, ventana). Escribí sobre qué dice esa imagen de cómo trabajás hoy.'
+      },
+      {
+        id: 4,
+        title: 'La frase robada',
+        question: 'Copiá una sola frase textual que escuchaste esta semana (clienta, amiga, calle) que te quedó sonando.'
+      },
+      {
+        id: 5,
+        title: 'Resonancia puertas adentro',
+        question: 'Mandá un audio de 2 minutos apenas terminás una sesión diciendo qué te encendió y qué te aburrió o costó más.'
+      },
+      {
+        id: 6,
+        title: 'Frases propias',
+        question: 'Anotá tus 3 latiguillos reales que decís siempre en sesiones sin darte cuenta.'
+      },
+      {
+        id: 7,
+        title: 'La mirada externa',
+        question: 'Si hoy tomaras un café con la pareja o mejor amiga de tu clienta ideal, ¿qué te diría sobre cómo la ve cuando se bloquea con algo (que tu clienta jamás podría ver por sí misma)?'
+      },
+      {
+        id: 8,
+        title: 'Comparación material',
+        question: 'Agarrá lo primero que tengas a la izquierda y explicá en qué se parece o se diferencia a alguna parte de tu servicio.'
+      },
+      {
+        id: 9,
+        title: 'El punto medio',
+        question: 'Elegí dos extremos absurdos de tu rubro y contá por qué vos no sos ni uno ni el otro.'
+      },
+      {
+        id: 10,
+        title: 'Carta desde el 2030',
+        question: 'Sos vos dentro de 3 años, con tu negocio posicionado y consolidado, leyendo el drama que te estás haciendo hoy. ¿Qué le dirías a tu yo actual?'
+      },
+      {
+        id: 11,
+        title: 'El peor consejo posible',
+        question: 'Si quisieras asegurarte de que una clienta fracase usando tu método, ¿qué 3 cosas le dirías que haga hoy mismo?'
+      },
+      {
+        id: 12,
+        title: 'Abogado del diablo',
+        question: 'Defendé la postura opuesta a la que defendés siempre. ¿Qué tiene de cierto ese otro lado (y por qué igual elegís tu camino)?'
+      },
+      {
+        id: 13,
+        title: 'Explicáselo a tu abuela',
+        question: 'Contale a tu abuela qué hacés y a quién ayudás en 2 frases cortas, sin usar ni una sola palabra técnica ni "de Instagram".'
+      },
+      {
+        id: 14,
+        title: 'Charla de sobremesa',
+        question: 'Son las 2 de la mañana, ya se fueron todos los aburridos y te quedás charlando con alguien que te cae bárbaro. ¿De qué tema te podrías quedar hablando 40 minutos seguidos con los ojos brillantes sin aburrirte ni un segundo?'
+      },
+      {
+        id: 15,
+        title: 'Tu obsesión random',
+        question: '¿Cuál fue la última cosa por la que te quedaste mirando videos, leyendo o investigando a las 12 de la noche —aunque no tuviera nada que ver con tu trabajo? Contá qué te fascinó tanto de eso.'
+      },
+      {
+        id: 16,
+        title: 'El entusiasmo genuino',
+        question: 'Estás en un escenario lleno, sin guion y sin tener que vender nada. ¿Qué historia, idea o descubrimiento que te voló la cabeza últimamente les compartirías solo porque te morís de ganas de que más gente lo sepa?'
+      },
+      {
+        id: 17,
+        title: 'Tu súper poder inútil',
+        question: '¿Qué detalle mínimo ves o sentís vos al toque en una charla, un espacio o una persona que el resto ni registra —y que cuando lo notás te da una satisfacción interna?'
+      },
+      {
+        id: 18,
+        title: 'Aprendizaje de vida',
+        question: '¿Cuál fue tu mayor aprendizaje en el último tiempo que no tuvo nada que ver con tu negocio?'
       }
-      return line.length < text.length ? line + "…" : line;
+    ];
+
+    const totalSlices = TRIGGERS.length;
+    const arcSize = (2 * Math.PI) / totalSlices;
+
+    const canvas = document.getElementById('wheelCanvas');
+    const ctx = canvas.getContext('2d');
+    const spinBtn = document.getElementById('spinBtn');
+    const spinAgainBtn = document.getElementById('spinAgainBtn');
+    const resultWrapper = document.getElementById('resultWrapper');
+    const resultDot = document.getElementById('resultDot');
+    const resultNumber = document.getElementById('resultNumber');
+    const resultTitle = document.getElementById('resultTitle');
+    const resultQuestion = document.getElementById('resultQuestion');
+    const rawResponse = document.getElementById('rawResponse');
+    const copyPromptBtn = document.getElementById('copyPromptBtn');
+    const toggleListBtn = document.getElementById('toggleListBtn');
+    const allPromptsList = document.getElementById('allPromptsList');
+
+    let currentAngle = 0; // radians
+    let isSpinning = false;
+    let activeTrigger = null;
+    let copyResetTimeout = null;
+
+    // Shorten long titles slightly ONLY inside the canvas wedge if needed for crisp readability
+    function getCanvasLabel(title) {
+      const map = {
+        'Resonancia puertas adentro': 'Resonancia interna',
+        'El peor consejo posible': 'Peor consejo posible',
+        'Explicáselo a tu abuela': 'Explicáselo a tu abuela',
+        'La referencia cruzada': 'Referencia cruzada',
+        'La comparación material': 'Comparación material'
+      };
+      return map[title] || title;
     }
 
-    function drawWheel() {
-      const total = DISPARADORES.length;
-      const arc = (2 * Math.PI) / total;
-      const cx = canvas.width / 2;
-      const cy = canvas.height / 2;
-      const radius = cx - 8;
+    function resizeAndDrawWheel() {
+      const frame = canvas.parentElement;
+      const size = Math.max(260, Math.floor(frame.clientWidth - 24));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+      canvas.style.width = size + 'px';
+      canvas.style.height = size + 'px';
 
-      for (let i = 0; i < total; i++) {
-        const angle = currentAngle + i * arc;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawWheel(size);
+    }
+
+    function drawWheel(size) {
+      const radius = size / 2;
+      const center = radius;
+
+      ctx.clearRect(0, 0, size, size);
+      ctx.save();
+      ctx.translate(center, center);
+      ctx.rotate(currentAngle);
+
+      const fontSize = Math.max(8.5, Math.min(11.8, size * 0.0285));
+      ctx.font = `600 ${fontSize}px 'Plus Jakarta Sans', sans-serif`;
+      ctx.textBaseline = 'middle';
+
+      for (let i = 0; i < totalSlices; i++) {
+        const startAngle = i * arcSize;
+        const endAngle = startAngle + arcSize;
+        const sliceColor = PALETTE[i % PALETTE.length];
+
+        // Draw slice
         ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.arc(cx, cy, radius, angle, angle + arc);
-        ctx.fillStyle = COLORES[i % COLORES.length];
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, radius - 1, startAngle, endAngle);
+        ctx.closePath();
+        ctx.fillStyle = sliceColor;
         ctx.fill();
-        ctx.strokeStyle = "#FBF5EE";
-        ctx.lineWidth = 4;
+
+        // Crisp white divider between slices
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#FFFFFF';
         ctx.stroke();
 
+        // Draw radial text oriented cleanly toward the center
         ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(angle + arc / 2);
-        ctx.textAlign = "right";
-        ctx.fillStyle = "#2B211E";
-        ctx.font = "500 19px 'DM Sans', sans-serif";
-        ctx.fillText(wrapText(DISPARADORES[i], 18), radius - 22, 7);
+        const midAngle = startAngle + arcSize / 2;
+        ctx.rotate(midAngle);
+
+        const label = getCanvasLabel(TRIGGERS[i].title);
+        ctx.fillStyle = '#1E1B18';
+
+        // Keep text readable (never upside down on left half? Actually radial inward looks classic and balanced on all 18)
+        // We draw from the outer rim inward with right-alignment, matching the reference wheel
+        ctx.textAlign = 'right';
+        const textRadius = radius - Math.max(12, size * 0.036);
+        const maxTextWidth = radius * 0.62;
+        ctx.fillText(label, textRadius, 0, maxTextWidth);
+
         ctx.restore();
       }
+
+      ctx.restore();
     }
 
-    function spin() {
+    // Calculate which slice index sits strictly under the top pointer (-PI / 2)
+    function getWinningIndex(angle) {
+      const twoPi = 2 * Math.PI;
+      const pointerAngle = (1.5 * Math.PI); // 12 o'clock in canvas coords
+      const normalized = ((pointerAngle - angle) % twoPi + twoPi) % twoPi;
+      return Math.floor(normalized / arcSize) % totalSlices;
+    }
+
+    function spinWheel() {
       if (isSpinning) return;
       isSpinning = true;
       spinBtn.disabled = true;
-      resultCard.classList.remove("show");
 
-      const total = DISPARADORES.length;
-      const arc = (2 * Math.PI) / total;
-      const spinDuration = 4200;
+      // Reset copy button visual state if spinning again
+      resetCopyButton();
+
       const startAngle = currentAngle;
-      const extraRotation = (6 + Math.random() * 4) * 2 * Math.PI;
+      // Between 5 and 8 full rotations + random landing offset
+      const extraSpins = 5 + Math.floor(Math.random() * 4);
+      const randomSliceOffset = Math.random() * 2 * Math.PI;
+      const deltaAngle = extraSpins * 2 * Math.PI + randomSliceOffset;
+      const targetAngle = startAngle + deltaAngle;
+
+      const duration = 4200; // ms
       const startTime = performance.now();
+
+      // Smooth cubic ease-out
+      function easeOutQuint(t) {
+        return 1 - Math.pow(1 - t, 5);
+      }
 
       function animate(now) {
         const elapsed = now - startTime;
-        const progress = Math.min(elapsed / spinDuration, 1);
-        const eased = 1 - Math.pow(1 - progress, 4);
-        currentAngle = startAngle + extraRotation * eased;
-        drawWheel();
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = easeOutQuint(progress);
+
+        currentAngle = startAngle + deltaAngle * eased;
+        const size = parseFloat(canvas.style.width) || 380;
+        drawWheel(size);
 
         if (progress < 1) {
           requestAnimationFrame(animate);
         } else {
+          currentAngle = targetAngle % (2 * Math.PI);
           isSpinning = false;
           spinBtn.disabled = false;
 
-          // Puntero arriba (-PI/2)
-          const normalized = ((1.5 * Math.PI - currentAngle) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
-          const index = Math.floor(normalized / arc);
-          resultText.textContent = DISPARADORES[index];
-          resultCard.classList.add("show");
+          const winnerIdx = getWinningIndex(currentAngle);
+          showTrigger(winnerIdx, true);
         }
       }
 
       requestAnimationFrame(animate);
     }
 
-    spinBtn.addEventListener("click", spin);
+    function showTrigger(index, shouldScroll = false) {
+      const trigger = TRIGGERS[index];
+      const color = PALETTE[index % PALETTE.length];
+      activeTrigger = trigger;
 
-    copyBtn.addEventListener("click", () => {
-      navigator.clipboard.writeText(resultText.textContent).then(() => {
-        const original = copyBtn.textContent;
-        copyBtn.textContent = "¡Copiado!";
-        setTimeout(() => (copyBtn.textContent = original), 1600);
+      resultDot.style.backgroundColor = color;
+      resultNumber.textContent = `Disparador #${String(trigger.id).padStart(2, '0')}`;
+      resultTitle.textContent = trigger.title;
+      resultQuestion.textContent = trigger.question;
+      rawResponse.value = '';
+      resetCopyButton();
+
+      resultWrapper.classList.add('visible');
+      // Force reflow for smooth fade/slide transition
+      void resultWrapper.offsetWidth;
+      resultWrapper.classList.add('shown');
+
+      if (shouldScroll) {
+        setTimeout(() => {
+          resultWrapper.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 120);
+      }
+    }
+
+    function getDefaultCopyLabel() {
+      return rawResponse.value.trim()
+        ? 'Copiar prompt + mi respuesta'
+        : 'Copiar prompt para tu bot de creación de contenido';
+    }
+
+    function resetCopyButton() {
+      if (copyResetTimeout) {
+        clearTimeout(copyResetTimeout);
+        copyResetTimeout = null;
+      }
+      copyPromptBtn.classList.remove('copied');
+      copyPromptBtn.querySelector('span').textContent = getDefaultCopyLabel();
+    }
+
+    function buildPrompt() {
+      if (!activeTrigger) return '';
+      const userText = rawResponse.value.trim();
+      const responseSection = userText
+        ? userText
+        : '[PEGÁ ACÁ TU RESPUESTA O MANDÁ AUDIO]';
+
+      return `Vengo de girar la ruleta de disparadores creativos y me tocó este. Te paso mi respuesta en crudo para que hagas el puente con mi negocio y mi Ficha Estratégica (sin cambiar mi voz):\n\nDisparador #${activeTrigger.id} — ${activeTrigger.title}:\n"${activeTrigger.question}"\n\nMi respuesta en crudo:\n${responseSection}`;
+    }
+
+    function fallbackCopyText(text) {
+      return new Promise((resolve, reject) => {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        textarea.setSelectionRange(0, text.length);
+
+        try {
+          const ok = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          if (ok) resolve();
+          else reject(new Error('execCommand copy failed'));
+        } catch (err) {
+          document.body.removeChild(textarea);
+          reject(err);
+        }
       });
+    }
+
+    async function handleCopyPrompt() {
+      const promptText = buildPrompt();
+      if (!promptText) return;
+
+      let copied = false;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(promptText);
+          copied = true;
+        } catch {
+          copied = false;
+        }
+      }
+
+      if (!copied) {
+        try {
+          await fallbackCopyText(promptText);
+          copied = true;
+        } catch {
+          copied = false;
+        }
+      }
+
+      if (copied) {
+        copyPromptBtn.classList.add('copied');
+        copyPromptBtn.querySelector('span').textContent = '¡Copiado! Pegalo en tu Bot';
+        if (copyResetTimeout) clearTimeout(copyResetTimeout);
+        copyResetTimeout = setTimeout(resetCopyButton, 2800);
+      }
+    }
+
+    // Build collapsible list of all 18 prompts
+    function renderAllPromptsList() {
+      const frag = document.createDocumentFragment();
+      TRIGGERS.forEach((item, index) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'prompt-item';
+        btn.setAttribute('role', 'listitem');
+
+        const color = PALETTE[index % PALETTE.length];
+        btn.innerHTML = `
+          <span class="prompt-item-badge" style="background-color: ${color};">${item.id}</span>
+          <span class="prompt-item-body">
+            <div class="prompt-item-title">${item.title}</div>
+            <div class="prompt-item-text">${item.question}</div>
+          </span>
+        `;
+
+        btn.addEventListener('click', () => {
+          showTrigger(index, true);
+        });
+
+        frag.appendChild(btn);
+      });
+      allPromptsList.appendChild(frag);
+    }
+
+    // Event listeners
+    spinBtn.addEventListener('click', spinWheel);
+    canvas.addEventListener('click', spinWheel);
+    spinAgainBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(spinWheel, 320);
+    });
+    rawResponse.addEventListener('input', () => {
+      if (!copyPromptBtn.classList.contains('copied')) {
+        copyPromptBtn.querySelector('span').textContent = getDefaultCopyLabel();
+      }
+    });
+    copyPromptBtn.addEventListener('click', handleCopyPrompt);
+
+    toggleListBtn.addEventListener('click', () => {
+      const isExpanded = toggleListBtn.getAttribute('aria-expanded') === 'true';
+      toggleListBtn.setAttribute('aria-expanded', String(!isExpanded));
+      allPromptsList.classList.toggle('open', !isExpanded);
     });
 
-    drawWheel();
+    window.addEventListener('resize', resizeAndDrawWheel);
+
+    // Initialize
+    renderAllPromptsList();
+    resizeAndDrawWheel();
   </script>
 </body>
 </html>
